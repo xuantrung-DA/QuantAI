@@ -1,0 +1,988 @@
+{
+  "generated_at_utc": "2026-08-23T02:23:00.869111+00:00",
+  "learned_router_open": true,
+  "oracle_warning": "row oracle is unattainable and is used only as a headroom upper bound",
+  "plan_sha256": "01fc9a3eb5e91a27f5d8fdfaf0b88885fddbb377bb7dfabbc79612e0f9becbc2",
+  "results": [
+    {
+      "binary_static_selections": [
+        {
+          "evaluation_fold": "time_045",
+          "prior_losses": {
+            "lightgbm": 0.22527681135172245,
+            "xgboost": 0.22466651041835392
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_046",
+          "prior_losses": {
+            "lightgbm": 0.2294626769859291,
+            "xgboost": 0.229072926129153
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_047",
+          "prior_losses": {
+            "lightgbm": 0.22750526212763092,
+            "xgboost": 0.22765988784461547
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_048",
+          "prior_losses": {
+            "lightgbm": 0.22778673240600353,
+            "xgboost": 0.22809330056283025
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_049",
+          "prior_losses": {
+            "lightgbm": 0.22774085039828515,
+            "xgboost": 0.2279167557135956
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_050",
+          "prior_losses": {
+            "lightgbm": 0.22905451908507382,
+            "xgboost": 0.2290194620905066
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_051",
+          "prior_losses": {
+            "lightgbm": 0.22955101535988892,
+            "xgboost": 0.22947342812734972
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_052",
+          "prior_losses": {
+            "lightgbm": 0.22984941984374496,
+            "xgboost": 0.22974667094885626
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_053",
+          "prior_losses": {
+            "lightgbm": 0.2300222489227688,
+            "xgboost": 0.22993975756904828
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_054",
+          "prior_losses": {
+            "lightgbm": 0.2301179759605848,
+            "xgboost": 0.23007394771985412
+          },
+          "selected_model": "xgboost"
+        }
+      ],
+      "evaluation_folds": [
+        "time_045",
+        "time_046",
+        "time_047",
+        "time_048",
+        "time_049",
+        "time_050",
+        "time_051",
+        "time_052",
+        "time_053",
+        "time_054"
+      ],
+      "horizon": 1,
+      "models": [
+        "lightgbm",
+        "xgboost"
+      ],
+      "oracle_win_share": {
+        "binary": {
+          "lightgbm": 0.49844322344322345,
+          "xgboost": 0.5015567765567766
+        },
+        "regression": {
+          "lightgbm": 0.5113553113553113,
+          "xgboost": 0.48864468864468863
+        }
+      },
+      "regression_static_selections": [
+        {
+          "evaluation_fold": "time_045",
+          "prior_losses": {
+            "lightgbm": 1.4321275274795431e-05,
+            "xgboost": 1.4345042012750884e-05
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_046",
+          "prior_losses": {
+            "lightgbm": 4.242747211483938e-05,
+            "xgboost": 4.4074935535761644e-05
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_047",
+          "prior_losses": {
+            "lightgbm": 3.854565378059965e-05,
+            "xgboost": 3.963856260784121e-05
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_048",
+          "prior_losses": {
+            "lightgbm": 3.4734815887035365e-05,
+            "xgboost": 3.557843790984264e-05
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_049",
+          "prior_losses": {
+            "lightgbm": 3.337374408544046e-05,
+            "xgboost": 3.407282264806878e-05
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_050",
+          "prior_losses": {
+            "lightgbm": 3.6198812878822374e-05,
+            "xgboost": 3.68337394134346e-05
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_051",
+          "prior_losses": {
+            "lightgbm": 3.751922027005013e-05,
+            "xgboost": 3.805848023019121e-05
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_052",
+          "prior_losses": {
+            "lightgbm": 3.60083471065598e-05,
+            "xgboost": 3.648481555008334e-05
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_053",
+          "prior_losses": {
+            "lightgbm": 3.4467004417208855e-05,
+            "xgboost": 3.4900319472538045e-05
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_054",
+          "prior_losses": {
+            "lightgbm": 3.2969796224212216e-05,
+            "xgboost": 3.336246806935579e-05
+          },
+          "selected_model": "lightgbm"
+        }
+      ],
+      "router_gate": {
+        "binary_oracle_relative_headroom": 0.05270588444926266,
+        "evaluation_time_folds": 10,
+        "horizon": 1,
+        "learned_router_evidence_pass": false,
+        "minimum_binary_expert_win_share": 0.49844322344322345,
+        "minimum_regression_expert_win_share": 0.48864468864468863,
+        "regression_oracle_relative_headroom": 0.043435872035152756
+      },
+      "selection_protocol": "choose by all strictly earlier OOF time folds",
+      "strategies": {
+        "best_static_walk_forward": {
+          "binary": {
+            "accuracy": 0.576037851037851,
+            "brier": 0.23048042034905145,
+            "calibration_ece": 0.018076540667668152,
+            "log_loss": 0.6453821967255223,
+            "roc_auc": 0.5928040735187345
+          },
+          "regression": {
+            "directional_accuracy": 0.5021978021978022,
+            "huber": 3.363571379502236e-05,
+            "mae": 0.006369999823462079,
+            "r2": -0.0012760724109406318,
+            "rank_ic": 0.000201405588276715
+          },
+          "rows": 32760
+        },
+        "equal_weight_ensemble": {
+          "binary": {
+            "accuracy": 0.577045177045177,
+            "brier": 0.230127020372788,
+            "calibration_ece": 0.018022091913316295,
+            "log_loss": 0.6446250042532929,
+            "roc_auc": 0.5954922574752157
+          },
+          "regression": {
+            "directional_accuracy": 0.5059523809523809,
+            "huber": 3.373343965445935e-05,
+            "mae": 0.00638034394777725,
+            "r2": -0.0122680461553899,
+            "rank_ic": -0.001364809886894893
+          },
+          "rows": 32760
+        },
+        "expert_lightgbm": {
+          "binary": {
+            "accuracy": 0.5754578754578754,
+            "brier": 0.23045586826558093,
+            "calibration_ece": 0.0236118416773939,
+            "log_loss": 0.6455349122778717,
+            "roc_auc": 0.5958429345547899
+          },
+          "regression": {
+            "directional_accuracy": 0.5021978021978022,
+            "huber": 3.363571379502236e-05,
+            "mae": 0.006369999823462079,
+            "r2": -0.0012760724109406318,
+            "rank_ic": 0.000201405588276715
+          },
+          "rows": 32760
+        },
+        "expert_xgboost": {
+          "binary": {
+            "accuracy": 0.5753357753357753,
+            "brier": 0.23041299843721574,
+            "calibration_ece": 0.017425278178837007,
+            "log_loss": 0.6450745018655574,
+            "roc_auc": 0.5929031200962456
+          },
+          "regression": {
+            "directional_accuracy": 0.49331501831501834,
+            "huber": 3.4014815980411356e-05,
+            "mae": 0.0064186361561291636,
+            "r2": -0.034573892068669565,
+            "rank_ic": -0.003543408506182596
+          },
+          "rows": 32760
+        },
+        "naive_momentum": {
+          "binary": {
+            "accuracy": 0.47683150183150186,
+            "brier": 0.3374336334225271,
+            "calibration_ece": 0.28330418768679577,
+            "log_loss": 1.0668912220976146,
+            "roc_auc": 0.49835877306900517
+          },
+          "regression": {
+            "directional_accuracy": 0.4950549450549451,
+            "huber": 7.19743966390103e-05,
+            "mae": 0.010793933192805645,
+            "r2": -2.055722741480276,
+            "rank_ic": -0.021336961360641043
+          },
+          "rows": 32760
+        },
+        "naive_zero_50": {
+          "binary": {
+            "accuracy": 0.4204822954822955,
+            "brier": 0.25,
+            "calibration_ece": 0.07951770451770451,
+            "log_loss": 0.6931471805599453,
+            "roc_auc": 0.5
+          },
+          "regression": {
+            "directional_accuracy": 0.49652014652014653,
+            "huber": 3.360148734409575e-05,
+            "mae": 0.006360398004717431,
+            "r2": -7.224370308644978e-06,
+            "rank_ic": 0.0
+          },
+          "rows": 32760
+        },
+        "row_oracle_upper_bound": {
+          "binary": {
+            "accuracy": 0.6393772893772893,
+            "brier": 0.21833274594631685,
+            "calibration_ece": 0.04918461547343147,
+            "log_loss": 0.6193886844490034,
+            "roc_auc": 0.7111073514432781
+          },
+          "regression": {
+            "directional_accuracy": 0.7866605616605616,
+            "huber": 3.217471723481075e-05,
+            "mae": 0.006134635394786854,
+            "r2": 0.050639236654724695,
+            "rank_ic": 0.4750290506580435
+          },
+          "rows": 32760
+        }
+      }
+    },
+    {
+      "binary_static_selections": [
+        {
+          "evaluation_fold": "time_045",
+          "prior_losses": {
+            "lightgbm": 0.24400396330440666,
+            "xgboost": 0.24551556350062165
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_046",
+          "prior_losses": {
+            "lightgbm": 0.2405059674965159,
+            "xgboost": 0.24205808089673334
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_047",
+          "prior_losses": {
+            "lightgbm": 0.24056201166357022,
+            "xgboost": 0.23828249038048163
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_048",
+          "prior_losses": {
+            "lightgbm": 0.23845212094938412,
+            "xgboost": 0.23668806670253567
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_049",
+          "prior_losses": {
+            "lightgbm": 0.23824600830784015,
+            "xgboost": 0.23683310386983256
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_050",
+          "prior_losses": {
+            "lightgbm": 0.2390017006998789,
+            "xgboost": 0.2377958332101869
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_051",
+          "prior_losses": {
+            "lightgbm": 0.2407478528142898,
+            "xgboost": 0.23923950899667296
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_052",
+          "prior_losses": {
+            "lightgbm": 0.242116388264492,
+            "xgboost": 0.2404154655368129
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_053",
+          "prior_losses": {
+            "lightgbm": 0.24255092676248724,
+            "xgboost": 0.24134872074662492
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_054",
+          "prior_losses": {
+            "lightgbm": 0.2431835054202258,
+            "xgboost": 0.24194665879966354
+          },
+          "selected_model": "xgboost"
+        }
+      ],
+      "evaluation_folds": [
+        "time_045",
+        "time_046",
+        "time_047",
+        "time_048",
+        "time_049",
+        "time_050",
+        "time_051",
+        "time_052",
+        "time_053",
+        "time_054"
+      ],
+      "horizon": 5,
+      "models": [
+        "lightgbm",
+        "xgboost"
+      ],
+      "oracle_win_share": {
+        "binary": {
+          "lightgbm": 0.5001526251526252,
+          "xgboost": 0.49984737484737485
+        },
+        "regression": {
+          "lightgbm": 0.5173992673992674,
+          "xgboost": 0.4826007326007326
+        }
+      },
+      "regression_static_selections": [
+        {
+          "evaluation_fold": "time_045",
+          "prior_losses": {
+            "lightgbm": 7.858361469956504e-05,
+            "xgboost": 7.864781209121679e-05
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_046",
+          "prior_losses": {
+            "lightgbm": 0.00017506654943747016,
+            "xgboost": 0.00018245695909947606
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_047",
+          "prior_losses": {
+            "lightgbm": 0.00016044417839448596,
+            "xgboost": 0.00016573131402751183
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_048",
+          "prior_losses": {
+            "lightgbm": 0.00014273113541040435,
+            "xgboost": 0.00014699315009380335
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_049",
+          "prior_losses": {
+            "lightgbm": 0.00013697823461153184,
+            "xgboost": 0.0001405532342093926
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_050",
+          "prior_losses": {
+            "lightgbm": 0.00014595032989577053,
+            "xgboost": 0.00014845398192989525
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_051",
+          "prior_losses": {
+            "lightgbm": 0.0001487943147105559,
+            "xgboost": 0.00015081020023962339
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_052",
+          "prior_losses": {
+            "lightgbm": 0.00014299308526797685,
+            "xgboost": 0.00014518937926068392
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_053",
+          "prior_losses": {
+            "lightgbm": 0.0001391647655602147,
+            "xgboost": 0.00014102582881677874
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_054",
+          "prior_losses": {
+            "lightgbm": 0.0001347866916425345,
+            "xgboost": 0.00013653775278276245
+          },
+          "selected_model": "lightgbm"
+        }
+      ],
+      "router_gate": {
+        "binary_oracle_relative_headroom": 0.06808219393777473,
+        "evaluation_time_folds": 10,
+        "horizon": 5,
+        "learned_router_evidence_pass": true,
+        "minimum_binary_expert_win_share": 0.49984737484737485,
+        "minimum_regression_expert_win_share": 0.4826007326007326,
+        "regression_oracle_relative_headroom": 0.06881630947868722
+      },
+      "selection_protocol": "choose by all strictly earlier OOF time folds",
+      "strategies": {
+        "best_static_walk_forward": {
+          "binary": {
+            "accuracy": 0.5467948717948717,
+            "brier": 0.24319876642612376,
+            "calibration_ece": 0.018240349878622462,
+            "log_loss": 0.6778477629656477,
+            "roc_auc": 0.5716372191994045
+          },
+          "regression": {
+            "directional_accuracy": 0.5506715506715507,
+            "huber": 0.00013722883421006318,
+            "mae": 0.017756988818274182,
+            "r2": -0.009390698788970697,
+            "rank_ic": 0.034258972345260506
+          },
+          "rows": 32760
+        },
+        "equal_weight_ensemble": {
+          "binary": {
+            "accuracy": 0.5477411477411478,
+            "brier": 0.24213903447990673,
+            "calibration_ece": 0.023454911602123853,
+            "log_loss": 0.6753041551338886,
+            "roc_auc": 0.5729376121107337
+          },
+          "regression": {
+            "directional_accuracy": 0.5518315018315019,
+            "huber": 0.00013755576194490307,
+            "mae": 0.017808240053798767,
+            "r2": -0.0192418384621309,
+            "rank_ic": 0.03900450751014822
+          },
+          "rows": 32760
+        },
+        "expert_lightgbm": {
+          "binary": {
+            "accuracy": 0.5318070818070818,
+            "brier": 0.24362568242326257,
+            "calibration_ece": 0.03750054557248957,
+            "log_loss": 0.6780898636734184,
+            "roc_auc": 0.5638411460285819
+          },
+          "regression": {
+            "directional_accuracy": 0.5506715506715507,
+            "huber": 0.00013722883421006318,
+            "mae": 0.017756988818274182,
+            "r2": -0.009390698788970697,
+            "rank_ic": 0.034258972345260506
+          },
+          "rows": 32760
+        },
+        "expert_xgboost": {
+          "binary": {
+            "accuracy": 0.551923076923077,
+            "brier": 0.2423637500215757,
+            "calibration_ece": 0.015487941847156345,
+            "log_loss": 0.6760887559949069,
+            "roc_auc": 0.5750581896656717
+          },
+          "regression": {
+            "directional_accuracy": 0.5424908424908425,
+            "huber": 0.00013900404582120048,
+            "mae": 0.01798215832638729,
+            "r2": -0.04596808418243237,
+            "rank_ic": 0.023940416083006268
+          },
+          "rows": 32760
+        },
+        "naive_momentum": {
+          "binary": {
+            "accuracy": 0.48614163614163614,
+            "brier": 0.33523050205168103,
+            "calibration_ece": 0.2534854214998041,
+            "log_loss": 1.0595837089092968,
+            "roc_auc": 0.4981066094782207
+          },
+          "regression": {
+            "directional_accuracy": 0.5149267399267399,
+            "huber": 0.00021920115515560587,
+            "mae": 0.026139774502830376,
+            "r2": -1.145014437476347,
+            "rank_ic": -0.013097293674513965
+          },
+          "rows": 32760
+        },
+        "naive_zero_50": {
+          "binary": {
+            "accuracy": 0.4960622710622711,
+            "brier": 0.25,
+            "calibration_ece": 0.003937728937728924,
+            "log_loss": 0.6931471805599453,
+            "roc_auc": 0.5
+          },
+          "regression": {
+            "directional_accuracy": 0.4463980463980464,
+            "huber": 0.00013814548332428882,
+            "mae": 0.017836340531460413,
+            "r2": -0.0020847775371615196,
+            "rank_ic": 0.0
+          },
+          "rows": 32760
+        },
+        "row_oracle_upper_bound": {
+          "binary": {
+            "accuracy": 0.6318681318681318,
+            "brier": 0.22664126084487282,
+            "calibration_ece": 0.06366335580978306,
+            "log_loss": 0.6415578093680074,
+            "roc_auc": 0.6966618350261742
+          },
+          "regression": {
+            "directional_accuracy": 0.658028083028083,
+            "huber": 0.000127785252285664,
+            "mae": 0.016656109348193504,
+            "r2": 0.07861646489825069,
+            "rank_ic": 0.45677403120123977
+          },
+          "rows": 32760
+        }
+      }
+    },
+    {
+      "binary_static_selections": [
+        {
+          "evaluation_fold": "time_045",
+          "prior_losses": {
+            "lightgbm": 0.24589150969387738,
+            "xgboost": 0.2379940687493568
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_046",
+          "prior_losses": {
+            "lightgbm": 0.23203869333172913,
+            "xgboost": 0.23326933993751614
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_047",
+          "prior_losses": {
+            "lightgbm": 0.227966300949789,
+            "xgboost": 0.22853062434867144
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_048",
+          "prior_losses": {
+            "lightgbm": 0.22577354958124313,
+            "xgboost": 0.22524408915831223
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_049",
+          "prior_losses": {
+            "lightgbm": 0.2323654902936184,
+            "xgboost": 0.23256205443262737
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_050",
+          "prior_losses": {
+            "lightgbm": 0.23735407772063546,
+            "xgboost": 0.2398546209880243
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_051",
+          "prior_losses": {
+            "lightgbm": 0.23747646895128863,
+            "xgboost": 0.24066949163158763
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_052",
+          "prior_losses": {
+            "lightgbm": 0.23842412091020654,
+            "xgboost": 0.24093747542047678
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_053",
+          "prior_losses": {
+            "lightgbm": 0.2411082801495171,
+            "xgboost": 0.2412168306768032
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_054",
+          "prior_losses": {
+            "lightgbm": 0.23977982957743565,
+            "xgboost": 0.23962105375660972
+          },
+          "selected_model": "xgboost"
+        }
+      ],
+      "evaluation_folds": [
+        "time_045",
+        "time_046",
+        "time_047",
+        "time_048",
+        "time_049",
+        "time_050",
+        "time_051",
+        "time_052",
+        "time_053",
+        "time_054"
+      ],
+      "horizon": 20,
+      "models": [
+        "lightgbm",
+        "xgboost"
+      ],
+      "oracle_win_share": {
+        "binary": {
+          "lightgbm": 0.5042429792429792,
+          "xgboost": 0.49575702075702077
+        },
+        "regression": {
+          "lightgbm": 0.5496031746031746,
+          "xgboost": 0.4503968253968254
+        }
+      },
+      "regression_static_selections": [
+        {
+          "evaluation_fold": "time_045",
+          "prior_losses": {
+            "lightgbm": 0.000320129454322733,
+            "xgboost": 0.0003208238478552217
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_046",
+          "prior_losses": {
+            "lightgbm": 0.0004295815901975983,
+            "xgboost": 0.00042470988427279757
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_047",
+          "prior_losses": {
+            "lightgbm": 0.00037703283120086304,
+            "xgboost": 0.00037629598712863633
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_048",
+          "prior_losses": {
+            "lightgbm": 0.00033342054113481753,
+            "xgboost": 0.00037062214858977945
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_049",
+          "prior_losses": {
+            "lightgbm": 0.00032576677740677086,
+            "xgboost": 0.0003567335615078082
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_050",
+          "prior_losses": {
+            "lightgbm": 0.0003473318540027738,
+            "xgboost": 0.00037503134631596983
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_051",
+          "prior_losses": {
+            "lightgbm": 0.00035631804539496594,
+            "xgboost": 0.0003807131816815781
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_052",
+          "prior_losses": {
+            "lightgbm": 0.000340839937410274,
+            "xgboost": 0.0003624284237339739
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_053",
+          "prior_losses": {
+            "lightgbm": 0.0003336719726402427,
+            "xgboost": 0.0003532339791851721
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_054",
+          "prior_losses": {
+            "lightgbm": 0.0003217592442679179,
+            "xgboost": 0.0003395888468749119
+          },
+          "selected_model": "lightgbm"
+        }
+      ],
+      "router_gate": {
+        "binary_oracle_relative_headroom": 0.097104038146549,
+        "evaluation_time_folds": 10,
+        "horizon": 20,
+        "learned_router_evidence_pass": true,
+        "minimum_binary_expert_win_share": 0.49575702075702077,
+        "minimum_regression_expert_win_share": 0.4503968253968254,
+        "regression_oracle_relative_headroom": 0.11667848750289404
+      },
+      "selection_protocol": "choose by all strictly earlier OOF time folds",
+      "strategies": {
+        "best_static_walk_forward": {
+          "binary": {
+            "accuracy": 0.5979242979242979,
+            "brier": 0.24097546554079277,
+            "calibration_ece": 0.040835756113052235,
+            "log_loss": 0.6774741658230535,
+            "roc_auc": 0.5823676933556975
+          },
+          "regression": {
+            "directional_accuracy": 0.5558913308913309,
+            "huber": 0.00032960041092284506,
+            "mae": 0.03753641951184198,
+            "r2": -0.051308681699464787,
+            "rank_ic": 0.019419248886879594
+          },
+          "rows": 32760
+        },
+        "equal_weight_ensemble": {
+          "binary": {
+            "accuracy": 0.5958791208791209,
+            "brier": 0.23863896190838937,
+            "calibration_ece": 0.038509353250265096,
+            "log_loss": 0.670890482227465,
+            "roc_auc": 0.5860859856683458
+          },
+          "regression": {
+            "directional_accuracy": 0.5582722832722833,
+            "huber": 0.00031987546848195745,
+            "mae": 0.03653883233422075,
+            "r2": -0.006814813335342507,
+            "rank_ic": 0.026054163315122645
+          },
+          "rows": 32760
+        },
+        "expert_lightgbm": {
+          "binary": {
+            "accuracy": 0.5974358974358974,
+            "brier": 0.23971346904859936,
+            "calibration_ece": 0.04419598163079009,
+            "log_loss": 0.6737773044689425,
+            "roc_auc": 0.5862636013296247
+          },
+          "regression": {
+            "directional_accuracy": 0.5754884004884004,
+            "huber": 0.00031374542675590013,
+            "mae": 0.035883854529977485,
+            "r2": -0.0003041002567227835,
+            "rank_ic": 0.04074452153093319
+          },
+          "rows": 32760
+        },
+        "expert_xgboost": {
+          "binary": {
+            "accuracy": 0.5924603174603175,
+            "brier": 0.24026049416013256,
+            "calibration_ece": 0.03403595181960413,
+            "log_loss": 0.6754941730021535,
+            "roc_auc": 0.5860396518077522
+          },
+          "regression": {
+            "directional_accuracy": 0.5426129426129426,
+            "huber": 0.0003316098893561334,
+            "mae": 0.03774572556863775,
+            "r2": -0.041428010962207384,
+            "rank_ic": 0.01870954990455328
+          },
+          "rows": 32760
+        },
+        "naive_momentum": {
+          "binary": {
+            "accuracy": 0.5152930402930402,
+            "brier": 0.3278089280826442,
+            "calibration_ece": 0.2261217279855093,
+            "log_loss": 1.0137483038127675,
+            "roc_auc": 0.4931475107038559
+          },
+          "regression": {
+            "directional_accuracy": 0.5212454212454213,
+            "huber": 0.0004894223987183818,
+            "mae": 0.0534406060740993,
+            "r2": -1.3133252657054153,
+            "rank_ic": 0.008140762014575368
+          },
+          "rows": 32760
+        },
+        "naive_zero_50": {
+          "binary": {
+            "accuracy": 0.5661477411477411,
+            "brier": 0.25,
+            "calibration_ece": 0.06614774114774113,
+            "log_loss": 0.6931471805599453,
+            "roc_auc": 0.5
+          },
+          "regression": {
+            "directional_accuracy": 0.4121184371184371,
+            "huber": 0.0003228271917915392,
+            "mae": 0.0367623984503492,
+            "r2": -0.016355887018391302,
+            "rank_ic": 0.0
+          },
+          "rows": 32760
+        },
+        "row_oracle_upper_bound": {
+          "binary": {
+            "accuracy": 0.646001221001221,
+            "brier": 0.21757577474253723,
+            "calibration_ece": 0.03909498921769341,
+            "log_loss": 0.6235925940515753,
+            "roc_auc": 0.7013507883286818
+          },
+          "regression": {
+            "directional_accuracy": 0.6231379731379731,
+            "huber": 0.00029114313349603514,
+            "mae": 0.033467672015404716,
+            "r2": 0.08945059715828418,
+            "rank_ic": 0.36804789784756864
+          },
+          "rows": 32760
+        }
+      }
+    }
+  ],
+  "router_gate_policy": {
+    "minimum_binary_relative_headroom": 0.01,
+    "minimum_each_expert_win_share": 0.2,
+    "minimum_evaluation_time_folds": 5,
+    "minimum_regression_relative_headroom": 0.05
+  },
+  "schema_version": 1,
+  "source": "out_of_fold_predictions_only"
+}

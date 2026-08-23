@@ -1,0 +1,54 @@
+schema_version: 1
+research_only: true
+promotion_enabled: false
+allow_final_holdout: false
+router_family: lightgbm_shallow
+
+models: [lightgbm, xgboost]
+horizons: [5, 20]
+minimum_prior_time_folds: 2
+random_seed: 20260823
+logistic_c: 0.10
+maximum_iterations: 500
+regression_loss_weight: 0.50
+binary_loss_weight: 0.50
+compute_penalty: 0.005
+hysteresis_probability_margin: 0.05
+minimum_router_confidence: 0.20
+
+features:
+  - volatility_10
+  - volatility_20
+  - volatility_60
+  - downside_volatility_20
+  - trend_slope_ann_20
+  - trend_r2_20
+  - trend_slope_ann_60
+  - trend_r2_60
+  - momentum_5
+  - momentum_20
+  - momentum_60
+  - autocorrelation_1_10
+  - autocorrelation_1_20
+  - autocorrelation_1_60
+  - log_dollar_volume
+  - dollar_volume_zscore_20
+  - amihud_log_20
+  - beta_spy_60
+  - correlation_spy_60
+  - relative_momentum_spy_20
+  - cross_section_rank_momentum_20
+  - cross_section_rank_volatility_20
+  - cross_section_breadth_up
+  - cross_section_return_dispersion
+  - spy_momentum_20
+  - spy_volatility_20
+  - spy_drawdown_from_peak_60
+  - macro_vixcls
+  - macro_vixcls_zscore_60
+
+acceptance:
+  minimum_evaluation_time_folds: 5
+  minimum_relative_loss_improvement_vs_static: 0.02
+  minimum_fold_cells_improved_percent: 60.0
+  maximum_switch_rate: 0.35

@@ -1,0 +1,82 @@
+{
+  "contract_id": "quantai_v2_cross_sectional_alpha_001",
+  "gates": [
+    {
+      "gate": "v2_contract_schema",
+      "status": "PASS"
+    },
+    {
+      "gate": "training_locked",
+      "status": "PASS"
+    },
+    {
+      "gate": "final_holdout_locked",
+      "status": "PASS"
+    },
+    {
+      "gate": "provider_credentials",
+      "missing": [
+        "SHARADAR_API_KEY"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "gate": "commercial_deployment_license",
+      "reason": "Selected source contract is licensed for personal research only",
+      "status": "BLOCKED"
+    }
+  ],
+  "generated_at_utc": "2026-08-23T12:26:09.364975+00:00",
+  "network_invoked": false,
+  "phase": "V2_PHASE_1_SOURCE_AUDIT",
+  "providers": [
+    {
+      "credential_present": false,
+      "includes_delisted": true,
+      "license_scope": "personal_research_only",
+      "name": "sharadar",
+      "point_in_time": true,
+      "redistribution_allowed": false,
+      "role": "primary_prices_fundamentals_membership_actions_events",
+      "tables": [
+        "stocks",
+        "fundamentals",
+        "daily",
+        "actions",
+        "events",
+        "sp500",
+        "tickers"
+      ]
+    },
+    {
+      "credential_present": true,
+      "includes_delisted": true,
+      "license_scope": "public_api_subject_to_sec_access_policy",
+      "name": "sec_edgar",
+      "point_in_time": true,
+      "redistribution_allowed": false,
+      "role": "filing_timestamp_and_xbrl_verification",
+      "tables": [
+        "submissions",
+        "companyfacts"
+      ]
+    },
+    {
+      "credential_present": true,
+      "includes_delisted": false,
+      "license_scope": "website_terms_apply",
+      "name": "cboe",
+      "point_in_time": true,
+      "redistribution_allowed": false,
+      "role": "market_volatility_context",
+      "tables": [
+        "vix_daily"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "status": "BLOCKED_CREDENTIALS",
+  "time_final_v1_accessed": false,
+  "time_final_v2_created": false,
+  "training_invoked": false
+}

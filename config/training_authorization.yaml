@@ -1,0 +1,10 @@
+schema_version: 1
+
+# Operational approval is separate from config/training.yaml. Keep this locked
+# until the user approves the exact plan hash and stage shown by readiness audit.
+enabled: false
+stage: null
+approval_reference: null
+approved_plan_sha256: null
+maximum_jobs: 0
+allow_final_holdout: false

@@ -1,0 +1,580 @@
+{
+  "generated_at_utc": "2026-08-23T01:21:30.560482+00:00",
+  "learned_router_open": false,
+  "oracle_warning": "row oracle is unattainable and is used only as a headroom upper bound",
+  "plan_sha256": "f104dab64c355b07be5b22a164024d46268d5994b2aba0737820211dccbb6f5d",
+  "results": [
+    {
+      "binary_static_selections": [
+        {
+          "evaluation_fold": "time_053",
+          "prior_losses": {
+            "lightgbm": 0.23140488155495917,
+            "xgboost": 0.23148445053058442
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_054",
+          "prior_losses": {
+            "lightgbm": 0.23119220042794406,
+            "xgboost": 0.23138305480384574
+          },
+          "selected_model": "lightgbm"
+        }
+      ],
+      "evaluation_folds": [
+        "time_053",
+        "time_054"
+      ],
+      "horizon": 1,
+      "models": [
+        "lightgbm",
+        "xgboost"
+      ],
+      "oracle_win_share": {
+        "binary": {
+          "lightgbm": 0.49496336996337,
+          "xgboost": 0.50503663003663
+        },
+        "regression": {
+          "lightgbm": 0.4974053724053724,
+          "xgboost": 0.5025946275946276
+        }
+      },
+      "regression_static_selections": [
+        {
+          "evaluation_fold": "time_053",
+          "prior_losses": {
+            "lightgbm": 2.2136262902401244e-05,
+            "xgboost": 2.2224350852175633e-05
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_054",
+          "prior_losses": {
+            "lightgbm": 2.081559269482186e-05,
+            "xgboost": 2.087307814644561e-05
+          },
+          "selected_model": "lightgbm"
+        }
+      ],
+      "router_gate": {
+        "binary_oracle_relative_headroom": 0.058256017154415966,
+        "evaluation_time_folds": 2,
+        "horizon": 1,
+        "learned_router_evidence_pass": false,
+        "minimum_binary_expert_win_share": 0.49496336996337,
+        "minimum_regression_expert_win_share": 0.4974053724053724,
+        "regression_oracle_relative_headroom": 0.03744287543207894
+      },
+      "selection_protocol": "choose by all strictly earlier OOF time folds",
+      "strategies": {
+        "best_static_walk_forward": {
+          "binary": {
+            "accuracy": 0.5795177045177046,
+            "brier": 0.22981762685130613,
+            "calibration_ece": 0.02082859564687044,
+            "log_loss": 0.645315571110235,
+            "roc_auc": 0.5951656870113992
+          },
+          "regression": {
+            "directional_accuracy": 0.49542124542124544,
+            "huber": 2.0237686735069713e-05,
+            "mae": 0.004745625240607053,
+            "r2": -0.008079944678459627,
+            "rank_ic": -0.0026066273641772524
+          },
+          "rows": 6552
+        },
+        "equal_weight_ensemble": {
+          "binary": {
+            "accuracy": 0.5830280830280831,
+            "brier": 0.22938166474098848,
+            "calibration_ece": 0.01169443135014202,
+            "log_loss": 0.644155641361045,
+            "roc_auc": 0.5965813860496012
+          },
+          "regression": {
+            "directional_accuracy": 0.49755799755799757,
+            "huber": 2.0192840120633518e-05,
+            "mae": 0.004736916762748536,
+            "r2": -0.004777898720160101,
+            "rank_ic": 0.00215965586565002
+          },
+          "rows": 6552
+        },
+        "expert_lightgbm": {
+          "binary": {
+            "accuracy": 0.5795177045177046,
+            "brier": 0.22981762685130613,
+            "calibration_ece": 0.02082859564687044,
+            "log_loss": 0.645315571110235,
+            "roc_auc": 0.5951656870113992
+          },
+          "regression": {
+            "directional_accuracy": 0.49542124542124544,
+            "huber": 2.0237686735069713e-05,
+            "mae": 0.004745625240607053,
+            "r2": -0.008079944678459627,
+            "rank_ic": -0.0026066273641772524
+          },
+          "rows": 6552
+        },
+        "expert_xgboost": {
+          "binary": {
+            "accuracy": 0.5738705738705738,
+            "brier": 0.22966933833453845,
+            "calibration_ece": 0.016819825032466488,
+            "log_loss": 0.6448861877062861,
+            "roc_auc": 0.5936207238942365
+          },
+          "regression": {
+            "directional_accuracy": 0.4923687423687424,
+            "huber": 2.0195163282011056e-05,
+            "mae": 0.004740520776076156,
+            "r2": -0.003981968157277471,
+            "rank_ic": 0.013225163782827636
+          },
+          "rows": 6552
+        },
+        "naive_momentum": {
+          "binary": {
+            "accuracy": 0.4722222222222222,
+            "brier": 0.33569821207804434,
+            "calibration_ece": 0.28544738351849014,
+            "log_loss": 1.0387495815922236,
+            "roc_auc": 0.5059430206633947
+          },
+          "regression": {
+            "directional_accuracy": 0.4952686202686203,
+            "huber": 4.5580549499672626e-05,
+            "mae": 0.007933649043497587,
+            "r2": -1.6868128110476603,
+            "rank_ic": -0.004512655169817537
+          },
+          "rows": 6552
+        },
+        "naive_zero_50": {
+          "binary": {
+            "accuracy": 0.41117216117216115,
+            "brier": 0.25,
+            "calibration_ece": 0.08882783882783885,
+            "log_loss": 0.6931471805599453,
+            "roc_auc": 0.5
+          },
+          "regression": {
+            "directional_accuracy": 0.4964896214896215,
+            "huber": 2.014252867624281e-05,
+            "mae": 0.004732053016287465,
+            "r2": -0.0003061475784480461,
+            "rank_ic": 0.0
+          },
+          "rows": 6552
+        },
+        "row_oracle_upper_bound": {
+          "binary": {
+            "accuracy": 0.6486568986568987,
+            "brier": 0.21642936723906928,
+            "calibration_ece": 0.05898002022705014,
+            "log_loss": 0.6163073960226861,
+            "roc_auc": 0.7259632795725617
+          },
+          "regression": {
+            "directional_accuracy": 0.7660256410256411,
+            "huber": 1.947992955161506e-05,
+            "mae": 0.004585619775231853,
+            "r2": 0.03141281329140799,
+            "rank_ic": 0.47361389946536014
+          },
+          "rows": 6552
+        }
+      }
+    },
+    {
+      "binary_static_selections": [
+        {
+          "evaluation_fold": "time_053",
+          "prior_losses": {
+            "lightgbm": 0.24602723474644925,
+            "xgboost": 0.24881476242512104
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_054",
+          "prior_losses": {
+            "lightgbm": 0.247451974043161,
+            "xgboost": 0.24807143185106606
+          },
+          "selected_model": "lightgbm"
+        }
+      ],
+      "evaluation_folds": [
+        "time_053",
+        "time_054"
+      ],
+      "horizon": 5,
+      "models": [
+        "lightgbm",
+        "xgboost"
+      ],
+      "oracle_win_share": {
+        "binary": {
+          "lightgbm": 0.4935897435897436,
+          "xgboost": 0.5064102564102564
+        },
+        "regression": {
+          "lightgbm": 0.5254884004884005,
+          "xgboost": 0.4745115995115995
+        }
+      },
+      "regression_static_selections": [
+        {
+          "evaluation_fold": "time_053",
+          "prior_losses": {
+            "lightgbm": 0.00010853820789811766,
+            "xgboost": 0.00010771742526553761
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_054",
+          "prior_losses": {
+            "lightgbm": 0.00010196111714076506,
+            "xgboost": 0.00010193124687107661
+          },
+          "selected_model": "xgboost"
+        }
+      ],
+      "router_gate": {
+        "binary_oracle_relative_headroom": 0.05942157726199774,
+        "evaluation_time_folds": 2,
+        "horizon": 5,
+        "learned_router_evidence_pass": false,
+        "minimum_binary_expert_win_share": 0.4935897435897436,
+        "minimum_regression_expert_win_share": 0.4745115995115995,
+        "regression_oracle_relative_headroom": 0.048930520053481044
+      },
+      "selection_protocol": "choose by all strictly earlier OOF time folds",
+      "strategies": {
+        "best_static_walk_forward": {
+          "binary": {
+            "accuracy": 0.5146520146520146,
+            "brier": 0.2486512233373236,
+            "calibration_ece": 0.04087166812519506,
+            "log_loss": 0.691691030895527,
+            "roc_auc": 0.5423074605236788
+          },
+          "regression": {
+            "directional_accuracy": 0.57997557997558,
+            "huber": 9.972790547610627e-05,
+            "mae": 0.013923734681358149,
+            "r2": 0.0013174921648766436,
+            "rank_ic": -0.008413560045679565
+          },
+          "rows": 6552
+        },
+        "equal_weight_ensemble": {
+          "binary": {
+            "accuracy": 0.5386141636141636,
+            "brier": 0.2478555964415653,
+            "calibration_ece": 0.03141706308796969,
+            "log_loss": 0.6894609097705648,
+            "roc_auc": 0.550659141627974
+          },
+          "regression": {
+            "directional_accuracy": 0.5976800976800977,
+            "huber": 9.931661868398373e-05,
+            "mae": 0.0138629156071425,
+            "r2": 0.0027218612381225693,
+            "rank_ic": 0.032545830698817266
+          },
+          "rows": 6552
+        },
+        "expert_lightgbm": {
+          "binary": {
+            "accuracy": 0.5146520146520146,
+            "brier": 0.2486512233373236,
+            "calibration_ece": 0.04087166812519506,
+            "log_loss": 0.691691030895527,
+            "roc_auc": 0.5423074605236788
+          },
+          "regression": {
+            "directional_accuracy": 0.5924908424908425,
+            "huber": 9.91945333791322e-05,
+            "mae": 0.01384867579036532,
+            "r2": 0.0003281175669882508,
+            "rank_ic": 0.04147518349747696
+          },
+          "rows": 6552
+        },
+        "expert_xgboost": {
+          "binary": {
+            "accuracy": 0.5576923076923077,
+            "brier": 0.24850728849837733,
+            "calibration_ece": 0.03606784735352567,
+            "log_loss": 0.6919707334705439,
+            "roc_auc": 0.5619310497541095
+          },
+          "regression": {
+            "directional_accuracy": 0.57997557997558,
+            "huber": 9.972790547610627e-05,
+            "mae": 0.013923734681358149,
+            "r2": 0.0013174921648766436,
+            "rank_ic": -0.008413560045679565
+          },
+          "rows": 6552
+        },
+        "naive_momentum": {
+          "binary": {
+            "accuracy": 0.49145299145299143,
+            "brier": 0.32898889455373276,
+            "calibration_ece": 0.24635757079248727,
+            "log_loss": 1.0173530376259308,
+            "roc_auc": 0.5024303613915249
+          },
+          "regression": {
+            "directional_accuracy": 0.5344932844932845,
+            "huber": 0.0001608881393700927,
+            "mae": 0.020264635811202622,
+            "r2": -1.1535808267460994,
+            "rank_ic": 0.001599492578090938
+          },
+          "rows": 6552
+        },
+        "naive_zero_50": {
+          "binary": {
+            "accuracy": 0.5260989010989011,
+            "brier": 0.25,
+            "calibration_ece": 0.026098901098901117,
+            "log_loss": 0.6931471805599453,
+            "roc_auc": 0.5
+          },
+          "regression": {
+            "directional_accuracy": 0.40766178266178266,
+            "huber": 0.00010078495667775407,
+            "mae": 0.014051717674659334,
+            "r2": -0.008641092674698259,
+            "rank_ic": 0.0
+          },
+          "rows": 6552
+        },
+        "row_oracle_upper_bound": {
+          "binary": {
+            "accuracy": 0.6336996336996337,
+            "brier": 0.23387597545849456,
+            "calibration_ece": 0.10006384444903323,
+            "log_loss": 0.6581177363882972,
+            "roc_auc": 0.6802689636067116
+          },
+          "regression": {
+            "directional_accuracy": 0.6881868131868132,
+            "huber": 9.4848167197316e-05,
+            "mae": 0.013288507482167875,
+            "r2": 0.05345313340039248,
+            "rank_ic": 0.5120371764604632
+          },
+          "rows": 6552
+        }
+      }
+    },
+    {
+      "binary_static_selections": [
+        {
+          "evaluation_fold": "time_053",
+          "prior_losses": {
+            "lightgbm": 0.26258155406400147,
+            "xgboost": 0.24345167272741453
+          },
+          "selected_model": "xgboost"
+        },
+        {
+          "evaluation_fold": "time_054",
+          "prior_losses": {
+            "lightgbm": 0.24520266424635215,
+            "xgboost": 0.2343553671011415
+          },
+          "selected_model": "xgboost"
+        }
+      ],
+      "evaluation_folds": [
+        "time_053",
+        "time_054"
+      ],
+      "horizon": 20,
+      "models": [
+        "lightgbm",
+        "xgboost"
+      ],
+      "oracle_win_share": {
+        "binary": {
+          "lightgbm": 0.49572649572649574,
+          "xgboost": 0.5042735042735043
+        },
+        "regression": {
+          "lightgbm": 0.518925518925519,
+          "xgboost": 0.4810744810744811
+        }
+      },
+      "regression_static_selections": [
+        {
+          "evaluation_fold": "time_053",
+          "prior_losses": {
+            "lightgbm": 0.00027632825447999307,
+            "xgboost": 0.0002796784227947581
+          },
+          "selected_model": "lightgbm"
+        },
+        {
+          "evaluation_fold": "time_054",
+          "prior_losses": {
+            "lightgbm": 0.0002454364716984938,
+            "xgboost": 0.0002482305394386638
+          },
+          "selected_model": "lightgbm"
+        }
+      ],
+      "router_gate": {
+        "binary_oracle_relative_headroom": 0.09945420311493901,
+        "evaluation_time_folds": 2,
+        "horizon": 20,
+        "learned_router_evidence_pass": false,
+        "minimum_binary_expert_win_share": 0.49572649572649574,
+        "minimum_regression_expert_win_share": 0.4810744810744811,
+        "regression_oracle_relative_headroom": 0.05512740032667252
+      },
+      "selection_protocol": "choose by all strictly earlier OOF time folds",
+      "strategies": {
+        "best_static_walk_forward": {
+          "binary": {
+            "accuracy": 0.6124847374847375,
+            "brier": 0.2348237671297267,
+            "calibration_ece": 0.04467591214856825,
+            "log_loss": 0.6621767691484075,
+            "roc_auc": 0.557916401772633
+          },
+          "regression": {
+            "directional_accuracy": 0.6272893772893773,
+            "huber": 0.00022726798405977485,
+            "mae": 0.02714915544595868,
+            "r2": 0.00939301281132765,
+            "rank_ic": 0.012463501315141208
+          },
+          "rows": 6552
+        },
+        "equal_weight_ensemble": {
+          "binary": {
+            "accuracy": 0.6118742368742369,
+            "brier": 0.23443842329502593,
+            "calibration_ece": 0.043623339056927196,
+            "log_loss": 0.6615004681321717,
+            "roc_auc": 0.5560594256162188
+          },
+          "regression": {
+            "directional_accuracy": 0.635989010989011,
+            "huber": 0.00022752078650591963,
+            "mae": 0.027178367064158476,
+            "r2": 0.010020394556227719,
+            "rank_ic": 0.010260575928690428
+          },
+          "rows": 6552
+        },
+        "expert_lightgbm": {
+          "binary": {
+            "accuracy": 0.6068376068376068,
+            "brier": 0.23652583941710842,
+            "calibration_ece": 0.055992686401356684,
+            "log_loss": 0.6668303296886751,
+            "roc_auc": 0.5515848684795547
+          },
+          "regression": {
+            "directional_accuracy": 0.6272893772893773,
+            "huber": 0.00022726798405977485,
+            "mae": 0.02714915544595868,
+            "r2": 0.00939301281132765,
+            "rank_ic": 0.012463501315141208
+          },
+          "rows": 6552
+        },
+        "expert_xgboost": {
+          "binary": {
+            "accuracy": 0.6124847374847375,
+            "brier": 0.2348237671297267,
+            "calibration_ece": 0.04467591214856825,
+            "log_loss": 0.6621767691484075,
+            "roc_auc": 0.557916401772633
+          },
+          "regression": {
+            "directional_accuracy": 0.6233211233211233,
+            "huber": 0.00022890846437500343,
+            "mae": 0.027327769789242944,
+            "r2": 0.0041086352669386095,
+            "rank_ic": 0.029143623632125693
+          },
+          "rows": 6552
+        },
+        "naive_momentum": {
+          "binary": {
+            "accuracy": 0.5096153846153846,
+            "brier": 0.3380494187900217,
+            "calibration_ece": 0.27966080987689307,
+            "log_loss": 1.0073964023509827,
+            "roc_auc": 0.4197935397809953
+          },
+          "regression": {
+            "directional_accuracy": 0.5135836385836385,
+            "huber": 0.00036303102986086886,
+            "mae": 0.04078431851849794,
+            "r2": -1.2727694829841898,
+            "rank_ic": -0.017878171211504555
+          },
+          "rows": 6552
+        },
+        "naive_zero_50": {
+          "binary": {
+            "accuracy": 0.6225579975579976,
+            "brier": 0.25,
+            "calibration_ece": 0.12255799755799757,
+            "log_loss": 0.6931471805599453,
+            "roc_auc": 0.5
+          },
+          "regression": {
+            "directional_accuracy": 0.36813186813186816,
+            "huber": 0.000238577405224575,
+            "mae": 0.028408086140985587,
+            "r2": -0.03676038165665174,
+            "rank_ic": 0.0
+          },
+          "rows": 6552
+        },
+        "row_oracle_upper_bound": {
+          "binary": {
+            "accuracy": 0.6836080586080586,
+            "brier": 0.21146955649739171,
+            "calibration_ece": 0.08598877943283358,
+            "log_loss": 0.6124929619595955,
+            "roc_auc": 0.7367258472899816
+          },
+          "regression": {
+            "directional_accuracy": 0.6840659340659341,
+            "huber": 0.0002147392909210758,
+            "mae": 0.02572721899803455,
+            "r2": 0.07195311056915876,
+            "rank_ic": 0.40219783730811337
+          },
+          "rows": 6552
+        }
+      }
+    }
+  ],
+  "router_gate_policy": {
+    "minimum_binary_relative_headroom": 0.01,
+    "minimum_each_expert_win_share": 0.2,
+    "minimum_evaluation_time_folds": 5,
+    "minimum_regression_relative_headroom": 0.05
+  },
+  "schema_version": 1,
+  "source": "out_of_fold_predictions_only"
+}

@@ -1,0 +1,190 @@
+{
+  "gates": [
+    {
+      "evidence": "research panel only; time_final sealed",
+      "gate": "research_data_and_final_isolation",
+      "status": "PASS"
+    },
+    {
+      "evidence": "660/660 jobs; 216,216 OOF rows",
+      "gate": "full_tree_oof",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "alpha_gate_pass": false,
+        "annualized_excess_return": 0.005553454623827297,
+        "cost_reduction_fraction": 0.9833763997621623,
+        "excess_sharpe_vs_equal_weight": 0.0864390002744072,
+        "experiment": "h20_rebalance_10_balanced",
+        "net_sharpe": 1.1283670569032995,
+        "percent_folds_positive_excess_return": 63.63636363636363,
+        "rl_gate_pass": false,
+        "strategy": "forecast_lightgbm",
+        "worst_excess_fold_sharpe": -1.1422920059426065,
+        "zero_post_shield_violations": true
+      },
+      "gate": "cost_aware_alpha",
+      "status": "FAIL"
+    },
+    {
+      "evidence": [
+        {
+          "asset_folds": 5,
+          "evaluation_time_folds": 9,
+          "horizon": 5,
+          "mean_router_oracle_accuracy": 0.5180097680097681,
+          "mean_switch_rate": 0.007965811965811967,
+          "mean_xgboost_selection_share": 0.0048500881834215165,
+          "percent_time_folds_improved_vs_static": 22.22222222222222,
+          "prediction_metrics": {
+            "binary": {
+              "accuracy": 0.5263532763532763,
+              "brier": 0.24437044144973888,
+              "calibration_ece": 0.03823931072864406,
+              "log_loss": 0.6799127721392405,
+              "roc_auc": 0.5584607971494819
+            },
+            "regression": {
+              "directional_accuracy": 0.5512820512820513,
+              "huber": 0.00012231858356237182,
+              "mae": 0.01625021267159752,
+              "r2": -0.002336637068288905,
+              "rank_ic": 0.029831086295985826
+            }
+          },
+          "relative_loss_improvement_vs_static": -0.00010403037681531149,
+          "routed_combined_loss": 1.5478032528294596,
+          "router_predictive_gate_pass": false,
+          "rows": 29484,
+          "static_combined_loss": 1.5476422510229104
+        },
+        {
+          "asset_folds": 5,
+          "evaluation_time_folds": 9,
+          "horizon": 20,
+          "mean_router_oracle_accuracy": 0.553757970424637,
+          "mean_switch_rate": 0.025606837606837605,
+          "mean_xgboost_selection_share": 0.11134852801519468,
+          "percent_time_folds_improved_vs_static": 44.44444444444444,
+          "prediction_metrics": {
+            "binary": {
+              "accuracy": 0.5906932573599241,
+              "brier": 0.24183724569811066,
+              "calibration_ece": 0.04377495689609135,
+              "log_loss": 0.6782534004668223,
+              "roc_auc": 0.5785729583737284
+            },
+            "regression": {
+              "directional_accuracy": 0.5654253154253154,
+              "huber": 0.0002912702509817792,
+              "mae": 0.03364278402239361,
+              "r2": -0.011424380623276775,
+              "rank_ic": 0.03548677646725071
+            }
+          },
+          "relative_loss_improvement_vs_static": -0.0005763452081618762,
+          "routed_combined_loss": 1.368115586233757,
+          "router_predictive_gate_pass": false,
+          "rows": 29484,
+          "static_combined_loss": 1.367327533561801
+        }
+      ],
+      "gate": "learned_router",
+      "status": "FAIL"
+    },
+    {
+      "evidence": "requires stable excess alpha",
+      "gate": "rl_training",
+      "status": "BLOCKED"
+    },
+    {
+      "evidence": {
+        "generated_at_utc": "2026-08-23T03:30:17.912630+00:00",
+        "max_absolute_differences": {
+          "expected_return_max_abs": 0.0,
+          "predicted_std_max_abs": 0.0,
+          "probability_up_max_abs": 0.0
+        },
+        "parity_pass": true,
+        "promotion_performed": false,
+        "registry_status": "candidate",
+        "rows": 756,
+        "schema_version": 1,
+        "sealed_final_accessed": false,
+        "tolerance": 1e-08
+      },
+      "gate": "native_serving_parity",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "broker_execution_enabled": false,
+        "error_rate": 0.0,
+        "errors": 0,
+        "generated_at_utc": "2026-08-23T03:34:33.226182+00:00",
+        "iterations": 1000,
+        "latency_ms": {
+          "maximum": 0.3925999626517296,
+          "p50": 0.1486499677412212,
+          "p95": 0.22752998629584906,
+          "p99": 0.27630500844679773
+        },
+        "load_gate_pass": true,
+        "p95_target_ms": 200.0,
+        "schema_version": 1,
+        "sealed_final_accessed": false,
+        "throughput_predictions_per_second": 6448.313860583378,
+        "warmup": 50
+      },
+      "gate": "native_runtime_load",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "frontend_build_pass": true,
+        "frontend_tests": 5,
+        "python_tests": 58
+      },
+      "gate": "python_frontend_verification",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Docker Desktop/Linux engine unavailable",
+      "gate": "local_container_build",
+      "status": "BLOCKED"
+    },
+    {
+      "evidence": "locked; final holdout not authorized",
+      "gate": "training_and_final_authorization",
+      "status": "PASS"
+    }
+  ],
+  "generated_at_utc": "2026-08-23T03:46:59.129916+00:00",
+  "non_actions": {
+    "broker_connected": false,
+    "live_deployed": false,
+    "model_promoted": false,
+    "rl_trained": false,
+    "time_final_accessed": false
+  },
+  "reason": "available predictors and causal router features do not produce stable excess alpha; promotion would be unsupported",
+  "schema_version": 1,
+  "severity": {
+    "P0": [],
+    "P1": [
+      "cross-fold excess-alpha gate failed",
+      "learned router does not beat best-static expert",
+      "no model can be promoted and RL remains blocked"
+    ],
+    "P2": [
+      "local container build blocked by unavailable Docker engine"
+    ],
+    "P3": [
+      "26-ETF universe limits generalization",
+      "third-party warnings remain"
+    ]
+  },
+  "status": "RESEARCH_READY",
+  "terminal_decision": "stop_promotion_current_model_data_contract"
+}

@@ -1,0 +1,14 @@
+time_split:
+  # Counts are trading dates, never calendar days.
+  minimum_train_days: 756
+  validation_days: 126
+  test_days: 126
+  step_days: 126
+  purge_horizon: 20
+  embargo_days: 5
+  expanding: true
+  maximum_train_days: null
+
+asset_holdout:
+  folds: 5
+  seed: 42

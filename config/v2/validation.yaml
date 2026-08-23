@@ -1,0 +1,30 @@
+schema_version: 1
+
+time_split:
+  minimum_train_days: 1260
+  validation_days: 126
+  test_days: 126
+  step_days: 126
+  embargo_days: 5
+  expanding: true
+  purge_matches_target_horizon: true
+
+asset_holdout:
+  folds: 5
+  seed: 42
+  identity_column: permaticker
+  stratify_by: historical_sector
+  prohibit_asset_identity_feature: true
+
+sector_stress:
+  enabled_for_finalists_only: true
+  mode: leave_one_sector_out
+
+sealed_final:
+  fold_id: time_final_v2
+  start: "2024-01-01"
+  end: "2025-12-31"
+  physically_isolated: true
+  access_authorized: false
+  redact_boundary_crossing_targets: true
+

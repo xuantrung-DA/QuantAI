@@ -1,0 +1,15 @@
+{
+  "generated_at_utc": "2026-08-23T03:30:17.912630+00:00",
+  "max_absolute_differences": {
+    "expected_return_max_abs": 0.0,
+    "predicted_std_max_abs": 0.0,
+    "probability_up_max_abs": 0.0
+  },
+  "parity_pass": true,
+  "promotion_performed": false,
+  "registry_status": "candidate",
+  "rows": 756,
+  "schema_version": 1,
+  "sealed_final_accessed": false,
+  "tolerance": 1e-08
+}

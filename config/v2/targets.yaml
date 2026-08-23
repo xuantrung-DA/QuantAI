@@ -1,0 +1,30 @@
+schema_version: 1
+decision_time: after_market_close_t
+entry_price: total_return_adjusted_open_t_plus_1
+exit_price: total_return_adjusted_close_t_plus_h
+horizons: [20, 60]
+diagnostic_horizons: [5]
+
+targets:
+  market_adjusted:
+    enabled: true
+    benchmark: SPY
+  beta_residual:
+    enabled: true
+    benchmark: SPY
+    beta_window_sessions: 252
+    minimum_beta_observations: 126
+    beta_prior: 1.0
+  sector_relative:
+    enabled: true
+    sector_return: equal_weight_leave_one_out
+    minimum_sector_assets: 5
+  cross_sectional_rank:
+    enabled: true
+    source: sector_relative
+    method: percentile
+    primary: true
+  multifactor_residual:
+    enabled: false
+    reason: deferred_until_transparent_targets_are_audited
+

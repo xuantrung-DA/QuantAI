@@ -1,0 +1,48 @@
+paths:
+  raw_market: data/raw/market
+  raw_macro: data/raw/macro
+  processed: data/processed
+  reports: reports/eda
+
+data:
+  # Null keeps the complete raw history. Set dates here for a smaller experiment.
+  start_date: null
+  end_date: null
+  min_history: 252
+
+features:
+  return_windows: [1, 2, 5, 10, 20, 60]
+  rolling_windows: [10, 20, 60]
+  trend_windows: [20, 60]
+  ema_spans: [10, 20, 50]
+  rsi_window: 14
+  atr_window: 14
+  beta_window: 60
+  annualization: 252
+  cross_sectional_columns:
+    - log_return_1
+    - momentum_20
+    - volatility_20
+    - volume_zscore_20
+
+labels:
+  horizons: [1, 5, 20]
+  # Neutral zone used by the trade-class label, expressed as one-way basis points.
+  cost_buffer_bps: 10.0
+
+macro:
+  # Conservative information-availability lags. VIX close is known after close t;
+  # rates/spreads are delayed one business day to avoid accidental look-ahead.
+  publication_lags_business_days:
+    VIXCLS: 0
+    DFF: 1
+    DGS2: 1
+    DGS10: 1
+    T10Y2Y: 1
+    BAA10Y: 1
+    DTWEXBGS: 1
+
+eda:
+  selected_symbols: [SPY, QQQ, IWM, EFA, EEM, TLT, GLD, HYG]
+  correlation_window_years: 5
+  top_missing_features: 30

@@ -1,0 +1,39 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+frontend/.chrome-qa*/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated research artifacts
+data/processed/
+data/sealed/
+data/raw/
+data/v2/raw/
+data/v2/interim/
+data/v2/processed/
+data/v2/sealed/
+reports/eda/
+reports/router/
+reports/risk/
+artifacts/
+checkpoints/
+mlruns/
+
+# Local editor/OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

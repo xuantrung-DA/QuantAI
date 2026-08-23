@@ -1,0 +1,76 @@
+schema_version: 1
+contract_id: quantai_v2_cross_sectional_alpha_001
+decision_time: after_market_close_t
+
+period:
+  raw_warmup_start: "1998-01-01"
+  research_start: "2004-01-01"
+  research_end: "2023-12-29"
+  sealed_start: "2024-01-01"
+  sealed_end: "2025-12-31"
+  label_observation_end: "2026-03-31"
+
+universe:
+  name: historical_sp500
+  membership_mode: point_in_time_effective_date
+  permanent_identifier: permaticker
+  allowed_security_categories:
+    - Domestic Common Stock Primary Class
+    - Domestic Common Stock Secondary Class
+  minimum_price_usd: 5.0
+  minimum_median_dollar_volume_20d_usd: 10000000.0
+  minimum_price_history_sessions: 60
+  survivorship_bias_risk: true
+  survivorship_bias_status: unverified_pending_source_audit
+  survivorship_claim_requires_successful_membership_and_delisting_audit: true
+
+availability:
+  date_only_release_policy: next_trading_session
+  fundamentals_dimension_allowlist: [ARQ, ARY, ART]
+  fundamentals_dimension_denylist: [MRQ, MRY, MRT]
+  backward_asof_only: true
+  historical_sector_required: true
+  fail_on_unknown_availability: true
+
+providers:
+  - name: sharadar
+    role: primary_prices_fundamentals_membership_actions_events
+    documentation_url: https://sharadar.com/docs/intro
+    required_environment_variable: SHARADAR_API_KEY
+    point_in_time: true
+    includes_delisted: true
+    redistribution_allowed: false
+    license_scope: personal_research_only
+    tables: [stocks, fundamentals, daily, actions, events, sp500, tickers]
+  - name: sec_edgar
+    role: filing_timestamp_and_xbrl_verification
+    documentation_url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+    required_environment_variable: null
+    point_in_time: true
+    includes_delisted: true
+    redistribution_allowed: false
+    license_scope: public_api_subject_to_sec_access_policy
+    tables: [submissions, companyfacts]
+  - name: cboe
+    role: market_volatility_context
+    documentation_url: https://www.cboe.com/tradable_products/vix/vix_historical_data
+    required_environment_variable: null
+    point_in_time: true
+    includes_delisted: false
+    redistribution_allowed: false
+    license_scope: website_terms_apply
+    tables: [vix_daily]
+
+paths:
+  raw_root: data/v2/raw
+  interim_root: data/v2/interim
+  processed_root: data/v2/processed
+  sealed_root: data/v2/sealed
+  artifact_root: artifacts/v2/datasets
+
+controls:
+  training_enabled: false
+  final_holdout_access: false
+  allow_network_download: false
+  commit_raw_data: false
+  commercial_deployment_license_verified: false

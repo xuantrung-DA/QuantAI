@@ -1,0 +1,29 @@
+# Point-in-time metadata. Dynamic liquidity and risk characteristics are
+# estimated causally from prices; they are not hard-coded here.
+assets:
+  - {symbol: SPY, valid_from: 1993-01-29, asset_class: equity, sector: broad_market, industry: large_cap, region: us, exchange: us, market_cap_tier: large, benchmark: SPY}
+  - {symbol: QQQ, valid_from: 1999-03-10, asset_class: equity, sector: broad_growth, industry: nasdaq_100, region: us, exchange: us, market_cap_tier: large, benchmark: SPY}
+  - {symbol: IWM, valid_from: 2000-05-26, asset_class: equity, sector: broad_market, industry: small_cap, region: us, exchange: us, market_cap_tier: small, benchmark: SPY}
+  - {symbol: EFA, valid_from: 2001-08-27, asset_class: equity, sector: broad_market, industry: developed_ex_us, region: developed_ex_us, exchange: us, market_cap_tier: mixed, benchmark: SPY}
+  - {symbol: EEM, valid_from: 2003-04-14, asset_class: equity, sector: broad_market, industry: emerging_markets, region: emerging, exchange: us, market_cap_tier: mixed, benchmark: SPY}
+  - {symbol: VNQ, valid_from: 2004-09-29, asset_class: real_estate, sector: real_estate, industry: reit, region: us, exchange: us, market_cap_tier: mixed, benchmark: SPY}
+  - {symbol: XLB, valid_from: 1998-12-22, asset_class: equity, sector: materials, industry: sector_fund, region: us, exchange: us, market_cap_tier: mixed, benchmark: SPY}
+  - {symbol: XLC, valid_from: 2018-06-19, asset_class: equity, sector: communication_services, industry: sector_fund, region: us, exchange: us, market_cap_tier: mixed, benchmark: SPY}
+  - {symbol: XLE, valid_from: 1998-12-22, asset_class: equity, sector: energy, industry: sector_fund, region: us, exchange: us, market_cap_tier: mixed, benchmark: SPY}
+  - {symbol: XLF, valid_from: 1998-12-22, asset_class: equity, sector: financials, industry: sector_fund, region: us, exchange: us, market_cap_tier: mixed, benchmark: SPY}
+  - {symbol: XLI, valid_from: 1998-12-22, asset_class: equity, sector: industrials, industry: sector_fund, region: us, exchange: us, market_cap_tier: mixed, benchmark: SPY}
+  - {symbol: XLK, valid_from: 1998-12-22, asset_class: equity, sector: technology, industry: sector_fund, region: us, exchange: us, market_cap_tier: mixed, benchmark: SPY}
+  - {symbol: XLP, valid_from: 1998-12-22, asset_class: equity, sector: consumer_staples, industry: sector_fund, region: us, exchange: us, market_cap_tier: mixed, benchmark: SPY}
+  - {symbol: XLRE, valid_from: 2015-10-08, asset_class: equity, sector: real_estate, industry: sector_fund, region: us, exchange: us, market_cap_tier: mixed, benchmark: SPY}
+  - {symbol: XLU, valid_from: 1998-12-22, asset_class: equity, sector: utilities, industry: sector_fund, region: us, exchange: us, market_cap_tier: mixed, benchmark: SPY}
+  - {symbol: XLV, valid_from: 1998-12-22, asset_class: equity, sector: healthcare, industry: sector_fund, region: us, exchange: us, market_cap_tier: mixed, benchmark: SPY}
+  - {symbol: XLY, valid_from: 1998-12-22, asset_class: equity, sector: consumer_discretionary, industry: sector_fund, region: us, exchange: us, market_cap_tier: mixed, benchmark: SPY}
+  - {symbol: TLT, valid_from: 2002-07-30, asset_class: fixed_income, sector: government_bonds, industry: long_duration, region: us, exchange: us, market_cap_tier: not_applicable, benchmark: SPY}
+  - {symbol: IEF, valid_from: 2002-07-30, asset_class: fixed_income, sector: government_bonds, industry: intermediate_duration, region: us, exchange: us, market_cap_tier: not_applicable, benchmark: SPY}
+  - {symbol: SHY, valid_from: 2002-07-30, asset_class: fixed_income, sector: government_bonds, industry: short_duration, region: us, exchange: us, market_cap_tier: not_applicable, benchmark: SPY}
+  - {symbol: LQD, valid_from: 2002-07-30, asset_class: fixed_income, sector: corporate_credit, industry: investment_grade, region: us, exchange: us, market_cap_tier: not_applicable, benchmark: SPY}
+  - {symbol: HYG, valid_from: 2007-04-11, asset_class: fixed_income, sector: corporate_credit, industry: high_yield, region: us, exchange: us, market_cap_tier: not_applicable, benchmark: SPY}
+  - {symbol: BIL, valid_from: 2007-05-30, asset_class: cash, sector: treasury_bills, industry: cash_proxy, region: us, exchange: us, market_cap_tier: not_applicable, benchmark: SPY}
+  - {symbol: GLD, valid_from: 2004-11-18, asset_class: commodity, sector: precious_metals, industry: gold, region: global, exchange: us, market_cap_tier: not_applicable, benchmark: SPY}
+  - {symbol: DBC, valid_from: 2006-02-06, asset_class: commodity, sector: broad_commodities, industry: diversified, region: global, exchange: us, market_cap_tier: not_applicable, benchmark: SPY}
+  - {symbol: UUP, valid_from: 2007-03-01, asset_class: currency, sector: us_dollar, industry: currency_basket, region: global, exchange: us, market_cap_tier: not_applicable, benchmark: SPY}

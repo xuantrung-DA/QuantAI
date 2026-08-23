@@ -1,0 +1,43 @@
+schema_version: 1
+
+families:
+  price:
+    enabled: true
+    returns_sessions: [5, 21, 63, 126, 252]
+    volatility_sessions: [21, 63]
+    momentum_skip_recent_sessions: 21
+  liquidity:
+    enabled: true
+    windows: [20, 63]
+    features: [dollar_volume, volume_surprise, turnover, amihud_illiquidity]
+  fundamentals:
+    enabled: true
+    dimensions: [ARQ, ARY, ART]
+    maximum_staleness_days: 550
+    add_age_and_missing_indicators: true
+  earnings:
+    enabled: true
+    consensus_surprise_enabled: false
+    features:
+      - eps_yoy_growth
+      - revenue_yoy_growth
+      - days_since_filing
+      - filing_event_proximity
+      - post_event_drift_5d
+      - post_event_drift_20d
+  market_context:
+    enabled: true
+    features: [market_trend, market_realized_volatility, vix, breadth, dispersion]
+  cross_sectional:
+    enabled: true
+    transforms: [percentile_rank, winsorized_zscore]
+    winsor_lower: 0.01
+    winsor_upper: 0.99
+    minimum_assets_per_date: 100
+
+prohibited:
+  - ticker_identity
+  - most_recent_restatement_dimensions
+  - forward_filled_future_fundamentals
+  - full_sample_normalization
+

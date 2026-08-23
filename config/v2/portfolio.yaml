@@ -1,0 +1,17 @@
+schema_version: 1
+capital_usd: 1000000.0
+rebalance_sessions: [20]
+cost_multipliers: [0.5, 1.0, 2.0]
+strategies:
+  - top_decile_long
+  - rank_weighted_long
+  - decile_long_short
+  - beta_controlled_long_short
+  - sector_neutral_long_short
+risk_constraints:
+  maximum_single_name_weight: 0.02
+  maximum_active_sector_deviation: 0.05
+  maximum_absolute_beta_long_short: 0.10
+  maximum_adv_participation: 0.01
+  hard_violations_allowed: 0
+

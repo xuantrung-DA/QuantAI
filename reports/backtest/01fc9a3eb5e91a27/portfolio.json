@@ -1,0 +1,131 @@
+{
+  "assumptions": {
+    "adv_fraction_limit": 0.02,
+    "capital": 1000000.0,
+    "commission_bps_per_leg": 1.0,
+    "gross_limit": 1.0,
+    "half_spread_bps_per_leg": 2.0,
+    "impact_bps_at_full_adv_limit_per_leg": 5.0,
+    "position_limit": 0.15,
+    "slippage_bps_per_leg": 1.0
+  },
+  "date_end": "2025-02-24",
+  "date_start": "2019-08-20",
+  "generated_at_utc": "2026-08-23T02:23:04.931104+00:00",
+  "performance_claim_status": "research_evidence_not_live_or_final_holdout",
+  "plan_sha256": "01fc9a3eb5e91a27f5d8fdfaf0b88885fddbb377bb7dfabbc79612e0f9becbc2",
+  "results": [
+    {
+      "gross": {
+        "annualized_return": 0.00803602492420281,
+        "annualized_volatility": 0.09228896606710393,
+        "hit_rate": 0.5404040404040404,
+        "max_drawdown": -0.11170992371962896,
+        "mean_daily_cost_bps": 0.0,
+        "mean_daily_turnover": 2.0,
+        "observations": 1386,
+        "sharpe_zero_rf": 0.08707460129480443,
+        "sortino_zero_rf": 0.11386959302547132,
+        "terminal_equity": 1.020985548345231,
+        "total_cost_return": 0.0
+      },
+      "net": {
+        "annualized_return": -0.2099517731268884,
+        "annualized_volatility": 0.09229677865863559,
+        "hit_rate": 0.4574314574314574,
+        "max_drawdown": -0.691978403030922,
+        "mean_daily_cost_bps": 8.650309446471873,
+        "mean_daily_turnover": 2.0,
+        "observations": 1386,
+        "sharpe_zero_rf": -2.2747464882106656,
+        "sortino_zero_rf": -2.972202864517303,
+        "terminal_equity": 0.30768172794562276,
+        "total_cost_return": 1.1989328892810016
+      },
+      "risk_shield_audit": {
+        "gross_violations_after": 0,
+        "liquidity_clips": 0,
+        "liquidity_violations_after": 0,
+        "position_clips": 0,
+        "position_violations_after": 0
+      },
+      "strategy": "equal_weight"
+    },
+    {
+      "gross": {
+        "annualized_return": 0.001875796463181233,
+        "annualized_volatility": 0.07925899990217528,
+        "hit_rate": 0.525974025974026,
+        "max_drawdown": -0.14248611431242242,
+        "mean_daily_cost_bps": 0.0,
+        "mean_daily_turnover": 1.6481889383941681,
+        "observations": 1386,
+        "sharpe_zero_rf": 0.023666668334150296,
+        "sortino_zero_rf": 0.02869900345478342,
+        "terminal_equity": 0.9930408176416561,
+        "total_cost_return": 0.0
+      },
+      "net": {
+        "annualized_return": -0.18535889614234574,
+        "annualized_volatility": 0.0792685452112195,
+        "hit_rate": 0.4264069264069264,
+        "max_drawdown": -0.6456119955730463,
+        "mean_daily_cost_bps": 7.4299481192669425,
+        "mean_daily_turnover": 1.6481889383941681,
+        "observations": 1386,
+        "sharpe_zero_rf": -2.3383663172881146,
+        "sortino_zero_rf": -2.8815364917749897,
+        "terminal_equity": 0.3544524383369032,
+        "total_cost_return": 1.0297908093303982
+      },
+      "risk_shield_audit": {
+        "gross_violations_after": 0,
+        "liquidity_clips": 12,
+        "liquidity_violations_after": 0,
+        "position_clips": 2817,
+        "position_violations_after": 0
+      },
+      "strategy": "forecast_risk_adjusted_top8"
+    },
+    {
+      "gross": {
+        "annualized_return": 0.0032885875913492603,
+        "annualized_volatility": 0.05131084346965538,
+        "hit_rate": 0.5497835497835498,
+        "max_drawdown": -0.0724891392898207,
+        "mean_daily_cost_bps": 0.0,
+        "mean_daily_turnover": 1.964873649182714,
+        "observations": 1386,
+        "sharpe_zero_rf": 0.06409147402330448,
+        "sortino_zero_rf": 0.08453677299260773,
+        "terminal_equity": 1.0109050792366856,
+        "total_cost_return": 0.0
+      },
+      "net": {
+        "annualized_return": -0.21878406435843117,
+        "annualized_volatility": 0.0513455538187194,
+        "hit_rate": 0.3953823953823954,
+        "max_drawdown": -0.7019503577675303,
+        "mean_daily_cost_bps": 8.812406823403986,
+        "mean_daily_turnover": 1.964873649182714,
+        "observations": 1386,
+        "sharpe_zero_rf": -4.261012845062888,
+        "sortino_zero_rf": -5.517541304255825,
+        "terminal_equity": 0.2978699244598104,
+        "total_cost_return": 1.2213995857237925
+      },
+      "risk_shield_audit": {
+        "gross_violations_after": 0,
+        "liquidity_clips": 13,
+        "liquidity_violations_after": 0,
+        "position_clips": 727,
+        "position_violations_after": 0
+      },
+      "strategy": "inverse_volatility"
+    }
+  ],
+  "rl_training_allowed": false,
+  "schema_version": 1,
+  "source": "horizon_1_out_of_fold_predictions_only",
+  "timing": "decision close t; enter open t+1; exit close t+1"
+}

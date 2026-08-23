@@ -1,0 +1,72 @@
+# Phase-1 metadata only. Models remain disabled until a validated artifact
+# factory is registered. Latency/compute values are initial research estimates.
+selection:
+  preferred_models: [lightgbm, xgboost, tcn, lstm, transformer]
+  latency_weight: 0.001
+  compute_weight: 0.01
+
+experts:
+  - model_id: xgboost
+    family: tree
+    version: untrained
+    minimum_history: 20
+    input_lookback: 1
+    required_features: [log_return_1, momentum_20, volatility_20, volume_zscore_20]
+    supported_horizons: [1, 5, 20]
+    latency_ms: 3.0
+    compute_cost: 1.0
+    fallback_priority: 20
+    minimum_data_quality: 0.50
+    enabled: false
+
+  - model_id: lightgbm
+    family: tree
+    version: untrained
+    minimum_history: 20
+    input_lookback: 1
+    required_features: [log_return_1, momentum_20, volatility_20, volume_zscore_20]
+    supported_horizons: [1, 5, 20]
+    latency_ms: 2.0
+    compute_cost: 0.8
+    fallback_priority: 10
+    minimum_data_quality: 0.50
+    enabled: false
+
+  - model_id: tcn
+    family: sequence
+    version: untrained
+    minimum_history: 60
+    input_lookback: 60
+    required_features: [log_return_1, momentum_20, volatility_20, volume_zscore_20]
+    supported_horizons: [1, 5, 20]
+    latency_ms: 10.0
+    compute_cost: 4.0
+    fallback_priority: 30
+    minimum_data_quality: 0.65
+    enabled: false
+
+  - model_id: lstm
+    family: sequence
+    version: untrained
+    minimum_history: 60
+    input_lookback: 60
+    required_features: [log_return_1, momentum_20, volatility_20, volume_zscore_20]
+    supported_horizons: [1, 5, 20]
+    latency_ms: 14.0
+    compute_cost: 6.0
+    fallback_priority: 40
+    minimum_data_quality: 0.70
+    enabled: false
+
+  - model_id: transformer
+    family: sequence
+    version: untrained
+    minimum_history: 120
+    input_lookback: 120
+    required_features: [log_return_1, momentum_20, volatility_20, volume_zscore_20]
+    supported_horizons: [1, 5, 20]
+    latency_ms: 25.0
+    compute_cost: 10.0
+    fallback_priority: 50
+    minimum_data_quality: 0.75
+    enabled: false

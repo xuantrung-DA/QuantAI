@@ -1,0 +1,55 @@
+{
+  "approval_required": {
+    "allow_final_holdout": false,
+    "approved_plan_sha256": "a819f60f4ee5238475cdfeaa7c98f17efbf3bddae2a70e20878797e937426e05",
+    "maximum_jobs": 12,
+    "stage": "tree_pilot"
+  },
+  "checks": {
+    "authorization_locked": true,
+    "fake_artifact_roundtrip": true,
+    "fake_oof_partitions": 6,
+    "fake_oof_rows": 4536,
+    "fake_stage_report_groups": 12,
+    "materialized_jobs": 12,
+    "model_factories": {
+      "lightgbm:binary": "LGBMClassifier",
+      "lightgbm:regression": "LGBMRegressor",
+      "xgboost:binary": "XGBClassifier",
+      "xgboost:regression": "XGBRegressor"
+    },
+    "partition_rows": {
+      "early_stopping": [
+        2520
+      ],
+      "early_stopping_train": [
+        101400
+      ],
+      "test": [
+        756
+      ],
+      "train": [
+        104420
+      ],
+      "validation": [
+        2120
+      ]
+    },
+    "pilot_job_count": 12,
+    "preflight_passed": true
+  },
+  "config_sha256": "2aedb067545f1334575c8ee890159b9c392def7f0c695a9a10a6e5c962e8a08b",
+  "estimators_fit": 0,
+  "failures": [],
+  "generated_at_utc": "2026-08-23T00:58:34.986879+00:00",
+  "panel_sha256": "a254e386b192415e6af0b70f39b751a3abd47b5e0d0b50fa1f7b6f659df6be9d",
+  "plan_sha256": "a819f60f4ee5238475cdfeaa7c98f17efbf3bddae2a70e20878797e937426e05",
+  "schema_version": 1,
+  "scope": "tree_pilot",
+  "source_sha256": "e0ee65eb56c10ec25ea3949da6d398a597d5167fa7b71318e5027a38b80a7a91",
+  "status": "TRAIN_READY_LOCKED",
+  "training_invoked": false,
+  "warnings": [
+    "Later-stage optional packages missing: ['optuna', 'cvxpy', 'stable-baselines3']"
+  ]
+}

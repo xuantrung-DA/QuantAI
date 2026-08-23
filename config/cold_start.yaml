@@ -1,0 +1,62 @@
+benchmark: SPY
+pseudo_ipo_ages: [5, 10, 20, 40, 60, 120, 252]
+
+features:
+  - name: volatility_20
+    window: 20
+    minimum_observations: 5
+    prior_strength: 10
+  - name: volatility_60
+    window: 60
+    minimum_observations: 10
+    prior_strength: 30
+  - name: trend_slope_ann_20
+    window: 20
+    minimum_observations: 5
+    prior_strength: 10
+  - name: trend_r2_20
+    window: 20
+    minimum_observations: 5
+    prior_strength: 10
+  - name: momentum_20
+    window: 20
+    minimum_observations: 2
+    prior_strength: 10
+  - name: liquidity_log_dollar_volume_20
+    window: 20
+    minimum_observations: 5
+    prior_strength: 5
+  - name: amihud_log_20
+    window: 20
+    minimum_observations: 5
+    prior_strength: 10
+  - name: beta_spy_60
+    window: 60
+    minimum_observations: 10
+    prior_strength: 30
+  - name: correlation_spy_60
+    window: 60
+    minimum_observations: 10
+    prior_strength: 30
+  - name: autocorrelation_1_60
+    window: 60
+    minimum_observations: 10
+    prior_strength: 60
+
+peer:
+  minimum_peers: 2
+  neighbors: 5
+  minimum_peer_history: 60
+  maximum_peer_history: 252
+  variance_floor: 1.0e-8
+  categorical_fields: [asset_class, sector, region, market_cap_tier]
+  numeric_features:
+    - volatility_20
+    - trend_slope_ann_20
+    - liquidity_log_dollar_volume_20
+    - beta_spy_60
+  hierarchy_penalties:
+    sector: 0.0
+    asset_region: 0.20
+    asset_class: 0.40
+    global: 0.70

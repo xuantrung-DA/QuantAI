@@ -1,0 +1,412 @@
+{
+  "asset_folds": [
+    {
+      "fold_id": "asset_000",
+      "holdout_groups": [],
+      "holdout_symbols": [
+        "DBC",
+        "EEM",
+        "EFA",
+        "QQQ",
+        "XLK",
+        "XLRE"
+      ],
+      "train_symbols": [
+        "BIL",
+        "GLD",
+        "HYG",
+        "IEF",
+        "IWM",
+        "LQD",
+        "SHY",
+        "SPY",
+        "TLT",
+        "UUP",
+        "VNQ",
+        "XLB",
+        "XLC",
+        "XLE",
+        "XLF",
+        "XLI",
+        "XLP",
+        "XLU",
+        "XLV",
+        "XLY"
+      ]
+    },
+    {
+      "fold_id": "asset_001",
+      "holdout_groups": [],
+      "holdout_symbols": [
+        "SHY",
+        "UUP",
+        "XLB",
+        "XLP",
+        "XLY"
+      ],
+      "train_symbols": [
+        "BIL",
+        "DBC",
+        "EEM",
+        "EFA",
+        "GLD",
+        "HYG",
+        "IEF",
+        "IWM",
+        "LQD",
+        "QQQ",
+        "SPY",
+        "TLT",
+        "VNQ",
+        "XLC",
+        "XLE",
+        "XLF",
+        "XLI",
+        "XLK",
+        "XLRE",
+        "XLU",
+        "XLV"
+      ]
+    },
+    {
+      "fold_id": "asset_002",
+      "holdout_groups": [],
+      "holdout_symbols": [
+        "VNQ",
+        "XLC",
+        "XLE",
+        "XLI",
+        "XLU"
+      ],
+      "train_symbols": [
+        "BIL",
+        "DBC",
+        "EEM",
+        "EFA",
+        "GLD",
+        "HYG",
+        "IEF",
+        "IWM",
+        "LQD",
+        "QQQ",
+        "SHY",
+        "SPY",
+        "TLT",
+        "UUP",
+        "XLB",
+        "XLF",
+        "XLK",
+        "XLP",
+        "XLRE",
+        "XLV",
+        "XLY"
+      ]
+    },
+    {
+      "fold_id": "asset_003",
+      "holdout_groups": [],
+      "holdout_symbols": [
+        "HYG",
+        "IWM",
+        "SPY",
+        "XLF",
+        "XLV"
+      ],
+      "train_symbols": [
+        "BIL",
+        "DBC",
+        "EEM",
+        "EFA",
+        "GLD",
+        "IEF",
+        "LQD",
+        "QQQ",
+        "SHY",
+        "TLT",
+        "UUP",
+        "VNQ",
+        "XLB",
+        "XLC",
+        "XLE",
+        "XLI",
+        "XLK",
+        "XLP",
+        "XLRE",
+        "XLU",
+        "XLY"
+      ]
+    },
+    {
+      "fold_id": "asset_004",
+      "holdout_groups": [],
+      "holdout_symbols": [
+        "BIL",
+        "GLD",
+        "IEF",
+        "LQD",
+        "TLT"
+      ],
+      "train_symbols": [
+        "DBC",
+        "EEM",
+        "EFA",
+        "HYG",
+        "IWM",
+        "QQQ",
+        "SHY",
+        "SPY",
+        "UUP",
+        "VNQ",
+        "XLB",
+        "XLC",
+        "XLE",
+        "XLF",
+        "XLI",
+        "XLK",
+        "XLP",
+        "XLRE",
+        "XLU",
+        "XLV",
+        "XLY"
+      ]
+    }
+  ],
+  "research_time_folds": [
+    {
+      "embargo_days": 5,
+      "fold_id": "time_044",
+      "purge_horizon": 20,
+      "test": {
+        "end": "2020-02-19T00:00:00",
+        "observations": 126,
+        "start": "2019-08-20T00:00:00"
+      },
+      "train": {
+        "end": "2019-01-04T00:00:00",
+        "observations": 6280,
+        "start": "1994-01-26T00:00:00"
+      },
+      "validation": {
+        "end": "2019-07-15T00:00:00",
+        "observations": 106,
+        "start": "2019-02-12T00:00:00"
+      }
+    },
+    {
+      "embargo_days": 5,
+      "fold_id": "time_045",
+      "purge_horizon": 20,
+      "test": {
+        "end": "2020-08-18T00:00:00",
+        "observations": 126,
+        "start": "2020-02-20T00:00:00"
+      },
+      "train": {
+        "end": "2019-07-08T00:00:00",
+        "observations": 6406,
+        "start": "1994-01-26T00:00:00"
+      },
+      "validation": {
+        "end": "2020-01-13T00:00:00",
+        "observations": 106,
+        "start": "2019-08-13T00:00:00"
+      }
+    },
+    {
+      "embargo_days": 5,
+      "fold_id": "time_046",
+      "purge_horizon": 20,
+      "test": {
+        "end": "2021-02-18T00:00:00",
+        "observations": 126,
+        "start": "2020-08-19T00:00:00"
+      },
+      "train": {
+        "end": "2020-01-06T00:00:00",
+        "observations": 6532,
+        "start": "1994-01-26T00:00:00"
+      },
+      "validation": {
+        "end": "2020-07-14T00:00:00",
+        "observations": 106,
+        "start": "2020-02-12T00:00:00"
+      }
+    },
+    {
+      "embargo_days": 5,
+      "fold_id": "time_047",
+      "purge_horizon": 20,
+      "test": {
+        "end": "2021-08-18T00:00:00",
+        "observations": 126,
+        "start": "2021-02-19T00:00:00"
+      },
+      "train": {
+        "end": "2020-07-07T00:00:00",
+        "observations": 6658,
+        "start": "1994-01-26T00:00:00"
+      },
+      "validation": {
+        "end": "2021-01-12T00:00:00",
+        "observations": 106,
+        "start": "2020-08-12T00:00:00"
+      }
+    },
+    {
+      "embargo_days": 5,
+      "fold_id": "time_048",
+      "purge_horizon": 20,
+      "test": {
+        "end": "2022-02-16T00:00:00",
+        "observations": 126,
+        "start": "2021-08-19T00:00:00"
+      },
+      "train": {
+        "end": "2021-01-05T00:00:00",
+        "observations": 6784,
+        "start": "1994-01-26T00:00:00"
+      },
+      "validation": {
+        "end": "2021-07-14T00:00:00",
+        "observations": 106,
+        "start": "2021-02-11T00:00:00"
+      }
+    },
+    {
+      "embargo_days": 5,
+      "fold_id": "time_049",
+      "purge_horizon": 20,
+      "test": {
+        "end": "2022-08-18T00:00:00",
+        "observations": 126,
+        "start": "2022-02-17T00:00:00"
+      },
+      "train": {
+        "end": "2021-07-07T00:00:00",
+        "observations": 6910,
+        "start": "1994-01-26T00:00:00"
+      },
+      "validation": {
+        "end": "2022-01-11T00:00:00",
+        "observations": 106,
+        "start": "2021-08-12T00:00:00"
+      }
+    },
+    {
+      "embargo_days": 5,
+      "fold_id": "time_050",
+      "purge_horizon": 20,
+      "test": {
+        "end": "2023-02-17T00:00:00",
+        "observations": 126,
+        "start": "2022-08-19T00:00:00"
+      },
+      "train": {
+        "end": "2022-01-04T00:00:00",
+        "observations": 7036,
+        "start": "1994-01-26T00:00:00"
+      },
+      "validation": {
+        "end": "2022-07-14T00:00:00",
+        "observations": 106,
+        "start": "2022-02-10T00:00:00"
+      }
+    },
+    {
+      "embargo_days": 5,
+      "fold_id": "time_051",
+      "purge_horizon": 20,
+      "test": {
+        "end": "2023-08-21T00:00:00",
+        "observations": 126,
+        "start": "2023-02-21T00:00:00"
+      },
+      "train": {
+        "end": "2022-07-07T00:00:00",
+        "observations": 7162,
+        "start": "1994-01-26T00:00:00"
+      },
+      "validation": {
+        "end": "2023-01-12T00:00:00",
+        "observations": 106,
+        "start": "2022-08-12T00:00:00"
+      }
+    },
+    {
+      "embargo_days": 5,
+      "fold_id": "time_052",
+      "purge_horizon": 20,
+      "test": {
+        "end": "2024-02-21T00:00:00",
+        "observations": 126,
+        "start": "2023-08-22T00:00:00"
+      },
+      "train": {
+        "end": "2023-01-05T00:00:00",
+        "observations": 7288,
+        "start": "1994-01-26T00:00:00"
+      },
+      "validation": {
+        "end": "2023-07-17T00:00:00",
+        "observations": 106,
+        "start": "2023-02-13T00:00:00"
+      }
+    },
+    {
+      "embargo_days": 5,
+      "fold_id": "time_053",
+      "purge_horizon": 20,
+      "test": {
+        "end": "2024-08-21T00:00:00",
+        "observations": 126,
+        "start": "2024-02-22T00:00:00"
+      },
+      "train": {
+        "end": "2023-07-10T00:00:00",
+        "observations": 7414,
+        "start": "1994-01-26T00:00:00"
+      },
+      "validation": {
+        "end": "2024-01-16T00:00:00",
+        "observations": 106,
+        "start": "2023-08-15T00:00:00"
+      }
+    },
+    {
+      "embargo_days": 5,
+      "fold_id": "time_054",
+      "purge_horizon": 20,
+      "test": {
+        "end": "2025-02-24T00:00:00",
+        "observations": 126,
+        "start": "2024-08-22T00:00:00"
+      },
+      "train": {
+        "end": "2024-01-08T00:00:00",
+        "observations": 7540,
+        "start": "1994-01-26T00:00:00"
+      },
+      "validation": {
+        "end": "2024-07-17T00:00:00",
+        "observations": 106,
+        "start": "2024-02-14T00:00:00"
+      }
+    }
+  ],
+  "sealed_final_time_folds": [
+    {
+      "data_accessed": false,
+      "embargo_days": 5,
+      "fold_id": "time_final",
+      "purge_horizon": 20,
+      "test": {
+        "end": "2026-08-18T00:00:00",
+        "start": "2026-02-18T00:00:00"
+      },
+      "validation": {
+        "end": "2026-01-09T00:00:00",
+        "start": "2025-08-11T00:00:00"
+      }
+    }
+  ]
+}

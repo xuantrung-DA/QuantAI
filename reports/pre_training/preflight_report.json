@@ -1,0 +1,186 @@
+{
+  "acceptance": {
+    "auto_promote": false,
+    "hard_gates": {
+      "complete_lineage": true,
+      "deterministic_job_ids": true,
+      "no_asset_leakage": true,
+      "no_target_in_features": true,
+      "no_time_leakage": true,
+      "sealed_final_fold": true
+    },
+    "promotion_metrics": {
+      "binary": [
+        "log_loss",
+        "brier",
+        "roc_auc",
+        "calibration_ece"
+      ],
+      "regression": [
+        "mae",
+        "huber",
+        "rank_ic",
+        "directional_accuracy"
+      ]
+    },
+    "require_baseline_comparison": true
+  },
+  "approval_reference": null,
+  "approved_plan_sha256": null,
+  "authorization_stage": null,
+  "compute": {
+    "cuda_available": true,
+    "cuda_device_count": 1,
+    "cuda_devices": [
+      {
+        "compute_capability": "8.9",
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "total_memory_gb": 6.0
+      }
+    ],
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.0",
+    "torch": "2.6.0+cu124"
+  },
+  "data": {
+    "duplicate_date_symbol_rows": 0,
+    "end": "2025-08-08",
+    "excluded_features": [
+      "log_price",
+      "asset_age_days"
+    ],
+    "feature_count": 122,
+    "panel_path": "C:\\Users\\Truong\\OneDrive\\M\u00e1y t\u00ednh\\QuantAI\\data\\processed\\research_panel.parquet",
+    "panel_sha256": "a254e386b192415e6af0b70f39b751a3abd47b5e0d0b50fa1f7b6f659df6be9d",
+    "rows": 143219,
+    "start": "1994-01-26",
+    "symbols": 26,
+    "target_coverage": {
+      "target_return_1": {
+        "coverage": 0.996369,
+        "non_null_rows": 142699,
+        "positive_rate": null
+      },
+      "target_return_20": {
+        "coverage": 0.996369,
+        "non_null_rows": 142699,
+        "positive_rate": null
+      },
+      "target_return_5": {
+        "coverage": 0.996369,
+        "non_null_rows": 142699,
+        "positive_rate": null
+      },
+      "target_up_1": {
+        "coverage": 0.996369,
+        "non_null_rows": 142699,
+        "positive_rate": 0.417971
+      },
+      "target_up_20": {
+        "coverage": 0.996369,
+        "non_null_rows": 142699,
+        "positive_rate": 0.573066
+      },
+      "target_up_5": {
+        "coverage": 0.996369,
+        "non_null_rows": 142699,
+        "positive_rate": 0.503851
+      }
+    },
+    "top_feature_missingness": {
+      "autocorrelation_1_10": 0.000342,
+      "close_location": 7e-06,
+      "cross_section_return_dispersion": 0.008658,
+      "macro_dff_zscore_60": 0.05972,
+      "macro_dtwexbgs": 0.161264,
+      "macro_dtwexbgs_age_days": 0.161264,
+      "macro_dtwexbgs_change_1": 0.161403,
+      "macro_dtwexbgs_change_5": 0.161962,
+      "macro_dtwexbgs_zscore_60": 0.169503,
+      "momentum_2": 0.0,
+      "momentum_20": 0.0,
+      "momentum_5": 0.0,
+      "momentum_60": 0.0,
+      "month_cos": 0.0,
+      "month_sin": 0.0,
+      "overnight_return_1": 0.0,
+      "parkinson_volatility_10": 0.0,
+      "parkinson_volatility_20": 0.0,
+      "parkinson_volatility_60": 0.0,
+      "price_to_ema_10": 0.0
+    },
+    "unique_dates": 7937
+  },
+  "dependencies": {
+    "optional": {
+      "cvxpy": null,
+      "gymnasium": "1.2.3",
+      "optuna": null,
+      "stable-baselines3": null
+    },
+    "required": {
+      "PyYAML": "6.0.2",
+      "lightgbm": "4.6.0",
+      "numpy": "1.26.4",
+      "pandas": "2.3.1",
+      "pyarrow": "20.0.0",
+      "scikit-learn": "1.7.0",
+      "torch": "2.6.0+cu124",
+      "xgboost": "3.0.2"
+    }
+  },
+  "failures": [],
+  "generated_at_utc": "2026-08-23T03:42:21.634296+00:00",
+  "next_authorized_step": "tree_pilot_after_explicit_user_approval",
+  "schema_version": 1,
+  "status": "READY_FOR_REVIEW",
+  "storage": {
+    "estimated_oof_gb": 0.0967,
+    "estimated_oof_rows": 540540,
+    "estimated_tree_artifact_gb": 5.156,
+    "free_disk_gb": 52.06,
+    "keep_intermediate_fold_weights": true,
+    "minimum_free_disk_gb": 10.0,
+    "recommended_free_disk_gb": 30.0
+  },
+  "training_gate_enabled": false,
+  "training_invoked": false,
+  "validation": {
+    "all_time_folds": 55,
+    "asset_fold_ids": [
+      "asset_000",
+      "asset_001",
+      "asset_002",
+      "asset_003",
+      "asset_004"
+    ],
+    "config_sha256": "fe57d0231fa45da81973f2ec165a90e882682158598f3e9989ff4ea6050441b9",
+    "feature_count": 122,
+    "job_count": 1155,
+    "panel_sha256": "a254e386b192415e6af0b70f39b751a3abd47b5e0d0b50fa1f7b6f659df6be9d",
+    "pilot_job_count": 12,
+    "plan_sha256": "01fc9a3eb5e91a27f5d8fdfaf0b88885fddbb377bb7dfabbc79612e0f9becbc2",
+    "relative_compute_units": 6699.0,
+    "research_time_fold_ids": [
+      "time_044",
+      "time_045",
+      "time_046",
+      "time_047",
+      "time_048",
+      "time_049",
+      "time_050",
+      "time_051",
+      "time_052",
+      "time_053",
+      "time_054"
+    ],
+    "sealed_time_fold_ids": [
+      "time_final"
+    ],
+    "source_sha256": "69a23b3c190fd13bff25fb9f3ebf75b392983817d2ba0a4eb5bd91098a730665"
+  },
+  "warnings": [
+    "Later-stage optional packages missing: ['optuna', 'cvxpy', 'stable-baselines3']"
+  ]
+}

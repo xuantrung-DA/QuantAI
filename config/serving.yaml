@@ -1,0 +1,13 @@
+schema_version: 1
+environment: local_research
+active_model_registry: artifacts/serving/active_registry.json
+require_api_key: false
+api_key_environment_variable: QUANTAI_API_KEY
+allowed_origins:
+  - http://localhost:5173
+  - http://127.0.0.1:5173
+allowed_hosts: [localhost, 127.0.0.1, testserver]
+requests_per_minute: 120
+maximum_request_bytes: 1048576
+prediction_enabled: false
+broker_execution_enabled: false

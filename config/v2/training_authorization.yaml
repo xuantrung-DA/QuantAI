@@ -1,0 +1,10 @@
+schema_version: 1
+enabled: false
+stage: null
+approval_reference: null
+approved_contract_sha256: null
+approved_plan_sha256: null
+maximum_jobs: 0
+allow_time_final_v2: false
+allow_time_final_v1: false
+

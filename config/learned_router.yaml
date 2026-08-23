@@ -1,0 +1,14 @@
+# Phase 3 builds this contract only. It remains disabled until expert OOF data
+# and the router artifact are trained after the frontend checkpoint.
+enabled: false
+training_deferred: true
+
+uncertainty_weight: 0.25
+latency_weight: 0.0005
+compute_weight: 0.01
+switch_penalty: 0.002
+switch_minimum_improvement: 0.001
+
+# Phase-2 OOD score is a distance score, not a probability.
+ood_threshold: 0.90
+fallback_model: lightgbm

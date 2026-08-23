@@ -1,0 +1,166 @@
+schema_version: 1
+
+# Mutable approval state is deliberately stored outside this immutable
+# experiment config so approving a run cannot change config/job hashes.
+authorization_path: config/training_authorization.yaml
+
+reproducibility:
+  project_seed: 20260820
+  deterministic_torch: true
+
+data:
+  # Training code can only resolve the physically isolated research product.
+  # The sealed final panel path is intentionally absent from this config.
+  panel_path: data/processed/research_panel.parquet
+  feature_manifest_path: data/processed/research_feature_manifest.json
+  validation_config_path: config/validation.yaml
+  feature_source: numeric_feature_columns
+  # Avoid a raw non-stationary level and an asset-age identity proxy.
+  excluded_features:
+    - log_price
+    - asset_age_days
+  targets:
+    regression:
+      1: target_return_1
+      5: target_return_5
+      20: target_return_20
+    binary:
+      1: target_up_1
+      5: target_up_5
+      20: target_up_20
+
+validation_plan:
+  # Recent outer folds are used for router OOF relevance. The last fold is
+  # sealed and cannot be consumed by pilot/tuning jobs.
+  latest_time_folds: 12
+  reserve_final_time_folds: 1
+  cross_with_all_asset_folds: true
+  pilot_time_folds: 1
+  pilot_asset_folds: 1
+  expanded_time_folds: 3
+  expanded_asset_folds: 5
+
+artifacts:
+  root: artifacts/training
+  oof_root: artifacts/oof
+  report_root: reports/pre_training
+  keep_intermediate_fold_weights: true
+  estimated_oof_bytes_per_row: 192
+  estimated_tree_artifact_mb_per_job: 8
+  minimum_free_disk_gb: 10
+  recommended_free_disk_gb: 30
+
+runtime:
+  max_parallel_jobs: 1
+  max_retries: 1
+  tree_threads: 6
+  probability_calibration: platt
+  calibration_min_rows: 200
+  inner_early_stopping_days: 126
+  calibration_selection_fraction: 0.5
+  calibration_improvement_tolerance: 0.0001
+  regression_target_scale_floor: 0.0001
+  uncertainty_floor: 0.0001
+  uncertainty_volatility_feature: volatility_20
+
+models:
+  - name: lightgbm
+    family: tree
+    objectives: [regression, binary]
+    horizons: [1, 5, 20]
+    sequence_length: 1
+    relative_compute_units: 1.0
+    parameters:
+      n_estimators: 500
+      learning_rate: 0.03
+      num_leaves: 31
+      max_depth: -1
+      min_child_samples: 40
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_alpha: 0.1
+      reg_lambda: 1.0
+      early_stopping_rounds: 50
+  - name: xgboost
+    family: tree
+    objectives: [regression, binary]
+    horizons: [1, 5, 20]
+    sequence_length: 1
+    relative_compute_units: 1.3
+    parameters:
+      n_estimators: 500
+      learning_rate: 0.03
+      max_depth: 6
+      min_child_weight: 10
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_alpha: 0.1
+      reg_lambda: 1.0
+      early_stopping_rounds: 50
+  - name: tcn
+    family: deep_multitask
+    objectives: [multitask]
+    horizons: [1, 5, 20]
+    sequence_length: 60
+    relative_compute_units: 8.0
+    parameters:
+      channels: [64, 64, 32]
+      kernel_size: 3
+      dropout: 0.15
+      batch_size: 256
+      max_epochs: 60
+      early_stopping_patience: 8
+  - name: lstm
+    family: deep_multitask
+    objectives: [multitask]
+    horizons: [1, 5, 20]
+    sequence_length: 60
+    relative_compute_units: 10.0
+    parameters:
+      hidden_size: 96
+      layers: 2
+      dropout: 0.15
+      batch_size: 256
+      max_epochs: 60
+      early_stopping_patience: 8
+  - name: transformer
+    family: deep_multitask
+    objectives: [multitask]
+    horizons: [1, 5, 20]
+    sequence_length: 120
+    relative_compute_units: 18.0
+    parameters:
+      d_model: 96
+      heads: 4
+      layers: 3
+      dropout: 0.15
+      batch_size: 192
+      max_epochs: 60
+      early_stopping_patience: 8
+
+execution_order:
+  - tree_pilot
+  - tree_expanded
+  - tree_oof
+  - tree_review
+  - deep_pilot
+  - deep_oof
+  - expert_oof_audit
+  - router_training
+  - final_holdout_once
+
+acceptance:
+  hard_gates:
+    no_time_leakage: true
+    no_asset_leakage: true
+    no_target_in_features: true
+    deterministic_job_ids: true
+    sealed_final_fold: true
+    complete_lineage: true
+  promotion_metrics:
+    regression: [mae, huber, rank_ic, directional_accuracy]
+    binary: [log_loss, brier, roc_auc, calibration_ece]
+  # Metrics are compared with naive/constant baselines. No expert/router is
+  # promoted automatically; the final decision remains a review checkpoint.
+  require_baseline_comparison: true
+  auto_promote: false

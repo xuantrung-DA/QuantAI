@@ -1,0 +1,19 @@
+{
+  "broker_execution_enabled": false,
+  "error_rate": 0.0,
+  "errors": 0,
+  "generated_at_utc": "2026-08-23T03:34:33.226182+00:00",
+  "iterations": 1000,
+  "latency_ms": {
+    "maximum": 0.3925999626517296,
+    "p50": 0.1486499677412212,
+    "p95": 0.22752998629584906,
+    "p99": 0.27630500844679773
+  },
+  "load_gate_pass": true,
+  "p95_target_ms": 200.0,
+  "schema_version": 1,
+  "sealed_final_accessed": false,
+  "throughput_predictions_per_second": 6448.313860583378,
+  "warmup": 50
+}

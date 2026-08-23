@@ -1,0 +1,26 @@
+schema_version: 1
+canonical_seed: 42
+finalist_seeds: [42, 123, 2026]
+
+required_baselines:
+  - zero
+  - historical_mean
+  - momentum_rank
+  - value_rank
+  - quality_rank
+  - ridge
+  - logistic
+  - lightgbm
+  - xgboost
+
+initial_matrix:
+  horizons: [20, 60]
+  targets: [cross_sectional_rank, beta_residual]
+  hyperparameter_profiles: [conservative, regularized]
+  brute_force_search: false
+
+complexity_gates:
+  router_training_allowed: false
+  deep_training_allowed: false
+  rl_training_allowed: false
+

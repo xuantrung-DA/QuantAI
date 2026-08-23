@@ -1,0 +1,72 @@
+schema_version: 1
+
+# Fixed research assumptions. This file is intentionally independent from the
+# sealed final holdout and does not authorize model training or promotion.
+costs_and_limits:
+  capital: 1000000.0
+  gross_limit: 1.0
+  position_limit: 0.15
+  adv_fraction_limit: 0.02
+  commission_bps: 1.0
+  half_spread_bps: 2.0
+  slippage_bps: 1.0
+  impact_bps_at_full_adv_limit: 5.0
+
+experiments:
+  - name: h5_rebalance_5_balanced
+    horizon: 5
+    rebalance_days: 5
+    top_k: 8
+    probability_floor: 0.52
+    confidence_quantile: 0.50
+    cost_buffer_bps: 10.0
+    uncertainty_buffer: 0.00
+    no_trade_band: 0.02
+    maximum_turnover: 0.30
+    forecast_tilt_strength: 1.0
+  - name: h5_rebalance_10_selective
+    horizon: 5
+    rebalance_days: 10
+    top_k: 6
+    probability_floor: 0.54
+    confidence_quantile: 0.70
+    cost_buffer_bps: 12.0
+    uncertainty_buffer: 0.00
+    no_trade_band: 0.03
+    maximum_turnover: 0.25
+    forecast_tilt_strength: 1.0
+  - name: h20_rebalance_10_balanced
+    horizon: 20
+    rebalance_days: 10
+    top_k: 8
+    probability_floor: 0.55
+    confidence_quantile: 0.50
+    cost_buffer_bps: 15.0
+    uncertainty_buffer: 0.00
+    no_trade_band: 0.02
+    maximum_turnover: 0.30
+    forecast_tilt_strength: 1.0
+  - name: h20_rebalance_20_selective
+    horizon: 20
+    rebalance_days: 20
+    top_k: 6
+    probability_floor: 0.57
+    confidence_quantile: 0.70
+    cost_buffer_bps: 20.0
+    uncertainty_buffer: 0.00
+    no_trade_band: 0.03
+    maximum_turnover: 0.25
+    forecast_tilt_strength: 1.0
+
+acceptance:
+  # Reference is the prior h1 forecast strategy cost from the immutable report.
+  reference_daily_cost_bps: 7.4299481192669425
+  minimum_cost_reduction_fraction: 0.50
+  minimum_net_sharpe: 0.0
+  minimum_excess_sharpe: 0.25
+  minimum_annualized_excess_return: 0.005
+  minimum_positive_fold_percent: 60.0
+  minimum_worst_fold_sharpe: -1.0
+  rl_minimum_net_sharpe: 0.75
+  rl_minimum_excess_sharpe: 0.50
+  rl_minimum_annualized_excess_return: 0.02

@@ -1,0 +1,40 @@
+schema_version: 1
+gate_id: quantai_v2_financial_gate_001
+frozen: false
+freeze_required_before_model_selection: true
+
+predictive:
+  minimum_mean_rank_ic: 0.025
+  minimum_icir: 0.35
+  minimum_positive_ic_percent: 60.0
+  confidence_level: 0.90
+  require_rank_ic_ci_lower_above_zero: true
+
+portfolio:
+  minimum_net_annualized_excess_return: 0.02
+  minimum_net_excess_sharpe: 0.50
+  minimum_positive_time_fold_percent: 70.0
+  minimum_worst_fold_excess_sharpe: -0.75
+  minimum_unseen_asset_excess_sharpe: 0.30
+  minimum_positive_asset_folds: 4
+  asset_folds: 5
+  maximum_annual_one_way_turnover: 6.0
+  maximum_active_drawdown: 0.15
+  require_positive_return_at_2x_cost: true
+  require_positive_sharpe_at_2x_cost: true
+  hard_risk_violations: 0
+
+exposure:
+  long_short_max_absolute_beta: 0.10
+  long_short_max_absolute_sector_weight: 0.05
+  long_only_max_active_sector_deviation: 0.05
+  maximum_single_name_weight: 0.02
+
+conditional_research:
+  minimum_independent_experts_passing: 2
+  minimum_oracle_excess_sharpe_gain: 0.15
+  minimum_oracle_annual_excess_return_gain: 0.01
+  router_training_allowed: false
+  deep_training_allowed: false
+  rl_training_allowed: false
+

@@ -1,0 +1,38 @@
+training_deferred: true
+
+risk_engine:
+  annualization: 252
+  minimum_observations: 20
+  shrinkage_strength: 60.0
+  variance_floor: 1.0e-8
+  target_portfolio_volatility: 0.12
+  stress_market_volatility: 0.25
+  drawdown_soft_limit: 0.10
+  drawdown_hard_limit: 0.25
+  stressed_regime_multiplier: 0.60
+
+risk_shield:
+  long_only: true
+  minimum_weight: 0.0
+  maximum_weight: 0.20
+  maximum_gross_leverage: 1.0
+  maximum_net_exposure: 1.0
+  minimum_cash_weight: 0.02
+  maximum_turnover: 0.30
+  maximum_portfolio_volatility: 0.15
+  solver: CLARABEL
+
+policy:
+  forecast_tilt: 2.0
+  probability_floor: 0.50
+  cold_start_days: 60
+  full_takeover_days: 252
+  ood_takeover_scale: 0.75
+
+reward:
+  volatility_penalty: 0.50
+  downside_penalty: 1.00
+  drawdown_penalty: 1.00
+  turnover_penalty: 0.10
+  shield_intervention_penalty: 0.50
+  transaction_cost_bps: 10.0

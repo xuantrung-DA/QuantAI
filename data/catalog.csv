@@ -1,0 +1,34 @@
+dataset,id,description,frequency,path,source
+market,SPY,US large-cap equity,daily,raw/market/SPY.csv,Yahoo Finance
+market,QQQ,US Nasdaq-100 equity,daily,raw/market/QQQ.csv,Yahoo Finance
+market,IWM,US small-cap equity,daily,raw/market/IWM.csv,Yahoo Finance
+market,EFA,Developed ex-US equity,daily,raw/market/EFA.csv,Yahoo Finance
+market,EEM,Emerging-market equity,daily,raw/market/EEM.csv,Yahoo Finance
+market,TLT,Long-duration US Treasuries,daily,raw/market/TLT.csv,Yahoo Finance
+market,IEF,Intermediate US Treasuries,daily,raw/market/IEF.csv,Yahoo Finance
+market,SHY,Short-duration US Treasuries,daily,raw/market/SHY.csv,Yahoo Finance
+market,LQD,Investment-grade corporate bonds,daily,raw/market/LQD.csv,Yahoo Finance
+market,HYG,High-yield corporate bonds,daily,raw/market/HYG.csv,Yahoo Finance
+market,GLD,Gold,daily,raw/market/GLD.csv,Yahoo Finance
+market,DBC,Broad commodities,daily,raw/market/DBC.csv,Yahoo Finance
+market,VNQ,US real estate,daily,raw/market/VNQ.csv,Yahoo Finance
+market,UUP,US dollar,daily,raw/market/UUP.csv,Yahoo Finance
+market,BIL,US Treasury bills / cash proxy,daily,raw/market/BIL.csv,Yahoo Finance
+market,XLB,US materials sector,daily,raw/market/XLB.csv,Yahoo Finance
+market,XLC,US communication-services sector,daily,raw/market/XLC.csv,Yahoo Finance
+market,XLE,US energy sector,daily,raw/market/XLE.csv,Yahoo Finance
+market,XLF,US financial sector,daily,raw/market/XLF.csv,Yahoo Finance
+market,XLI,US industrial sector,daily,raw/market/XLI.csv,Yahoo Finance
+market,XLK,US technology sector,daily,raw/market/XLK.csv,Yahoo Finance
+market,XLP,US consumer-staples sector,daily,raw/market/XLP.csv,Yahoo Finance
+market,XLRE,US real-estate sector,daily,raw/market/XLRE.csv,Yahoo Finance
+market,XLU,US utilities sector,daily,raw/market/XLU.csv,Yahoo Finance
+market,XLV,US health-care sector,daily,raw/market/XLV.csv,Yahoo Finance
+market,XLY,US consumer-discretionary sector,daily,raw/market/XLY.csv,Yahoo Finance
+macro,VIXCLS,CBOE VIX close,native (daily or weekly),raw/macro/VIXCLS.csv,FRED
+macro,DFF,Effective federal funds rate,native (daily or weekly),raw/macro/DFF.csv,FRED
+macro,DGS2,2-year US Treasury yield,native (daily or weekly),raw/macro/DGS2.csv,FRED
+macro,DGS10,10-year US Treasury yield,native (daily or weekly),raw/macro/DGS10.csv,FRED
+macro,T10Y2Y,10-year minus 2-year Treasury spread,native (daily or weekly),raw/macro/T10Y2Y.csv,FRED
+macro,BAA10Y,Moody's Baa corporate yield minus 10-year Treasury spread,native (daily or weekly),raw/macro/BAA10Y.csv,FRED
+macro,DTWEXBGS,Trade-weighted US dollar index: broad,native (daily or weekly),raw/macro/DTWEXBGS.csv,FRED

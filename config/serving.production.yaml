@@ -1,0 +1,14 @@
+schema_version: 1
+environment: production
+
+# Mounted, immutable registry path. No candidate is currently promoted.
+active_model_registry: artifacts/serving/active_registry.json
+prediction_enabled: false
+broker_execution_enabled: false
+
+require_api_key: true
+api_key_environment_variable: QUANTAI_API_KEY
+allowed_origins: []
+allowed_hosts: []
+requests_per_minute: 120
+maximum_request_bytes: 1048576
