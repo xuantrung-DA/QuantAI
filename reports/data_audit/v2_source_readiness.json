@@ -16,6 +16,7 @@
     {
       "gate": "provider_credentials",
       "missing": [
+        "SEC_USER_AGENT",
         "SHARADAR_API_KEY"
       ],
       "status": "BLOCKED"
@@ -26,7 +27,7 @@
       "status": "BLOCKED"
     }
   ],
-  "generated_at_utc": "2026-08-23T12:26:09.364975+00:00",
+  "generated_at_utc": "2026-08-23T13:00:31.585371+00:00",
   "network_invoked": false,
   "phase": "V2_PHASE_1_SOURCE_AUDIT",
   "providers": [
@@ -49,7 +50,7 @@
       ]
     },
     {
-      "credential_present": true,
+      "credential_present": false,
       "includes_delisted": true,
       "license_scope": "public_api_subject_to_sec_access_policy",
       "name": "sec_edgar",

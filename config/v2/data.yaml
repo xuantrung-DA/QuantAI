@@ -45,7 +45,7 @@ providers:
   - name: sec_edgar
     role: filing_timestamp_and_xbrl_verification
     documentation_url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
-    required_environment_variable: null
+    required_environment_variable: SEC_USER_AGENT
     point_in_time: true
     includes_delisted: true
     redistribution_allowed: false

@@ -26,6 +26,10 @@ historical additions/deletions, delisted securities and corporate actions passes
 | Filing timestamps/XBRL verification | SEC EDGAR | Public API; comply with SEC access policy |
 | Volatility context | Cboe VIX history | Website terms apply |
 
+Sharadar authentication uses local environment variable `SHARADAR_API_KEY`. SEC requests
+must provide a local `SEC_USER_AGENT` identifying the application and contact email. Neither
+value is stored in committed configs, manifests or logs.
+
 Consensus analyst estimates and earnings surprise are not part of V2-core because a
 verified point-in-time source has not been contracted. Their absence must be represented as
 an unsupported feature family, never silently imputed.
@@ -78,8 +82,12 @@ Raw, interim, processed and sealed products are immutable, checksum-addressed an
 Git. API keys live only in environment variables. No licensed ticker-level history may be
 published. Reports may expose aggregated, non-reconstructable research metrics.
 
+Every network entrypoint is additionally denied by default through
+`config/v2/data_download_authorization.yaml`. Approval must name the stage, provider, table,
+maximum request count and maximum response bytes; a general network flag is insufficient.
+Downloaded tables must pass the provider schema gate before downstream use.
+
 ## Freeze conditions
 
 This contract cannot be frozen until sample downloads validate schemas, dates, identifier
 continuity, historical sector availability, delisting handling and license constraints.
-

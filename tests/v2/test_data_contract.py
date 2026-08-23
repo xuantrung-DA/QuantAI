@@ -33,11 +33,17 @@ def test_source_audit_blocks_missing_secret_without_network() -> None:
     credential_gate = next(
         gate for gate in report["gates"] if gate["gate"] == "provider_credentials"
     )
-    assert credential_gate["missing"] == ["SHARADAR_API_KEY"]
+    assert credential_gate["missing"] == ["SEC_USER_AGENT", "SHARADAR_API_KEY"]
 
 
 def test_source_audit_can_become_sample_ready_but_not_commercially_licensed() -> None:
-    report = audit_sources(DATA_CONFIG, environment={"SHARADAR_API_KEY": "test-only"})
+    report = audit_sources(
+        DATA_CONFIG,
+        environment={
+            "SHARADAR_API_KEY": "test-only",
+            "SEC_USER_AGENT": "QuantAI test contact test@example.com",
+        },
+    )
     assert report["status"] == "READY_FOR_SAMPLE_DOWNLOAD"
     license_gate = next(
         gate
@@ -55,4 +61,3 @@ def test_contract_rejects_research_final_overlap(tmp_path: Path) -> None:
     path.write_text(payload, encoding="utf-8")
     with pytest.raises(DataContractError, match="overlap"):
         load_data_contract(path)
-

@@ -89,11 +89,11 @@ claims.
 | Cost-aware h5/h20 alpha checkpoint | Complete, gate failed | 4 fixed configs, 5,008 strategy-period rows, zero hard violations; unstable excess returns keep RL locked |
 | Learned router training | Complete, gate failed | Logistic + shallow LightGBM; 58,968 routed rows each; neither beats best-static |
 | Native serving path | Complete, unpromoted | Exact 756-row parity, 0.228 ms p95 runtime; candidate remains inactive |
-| QuantAI V2 Phase 0/1 | Implemented, source-blocked | Isolated configs/namespace, PIT joins, provider audit and adversarial tests; download awaits credential |
+| QuantAI V2 Phase 0/1 | Ingestion-ready, source-blocked | Three provider adapters, PIT joins, immutable manifests, schemas, target/transforms and exact download gate; credentialed sample still required |
 | Deep expert training | Deferred | Begins only after tree checkpoint and specialized sequence-data review |
 | Further expert/router/RL training | Locked | Authorization disabled after tree pilot; full OOF/deep/router/RL/final holdout untouched |
 
-Latest verified state: 69 Python tests and 5 frontend tests passed. Phase-3 audit used 8,194 trading dates and 26
+Latest verified state: 87 Python tests and 5 frontend tests passed. Phase-3 audit used 8,194 trading dates and 26
 symbols, produced 57 time folds and 5 asset folds with zero leakage/overlap violations.
 Phase-4 audit passed with a PSD cold-start covariance, zero RL takeover for a ten-day
 asset, no hard post-shield violations, and no training performed.

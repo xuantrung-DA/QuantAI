@@ -45,7 +45,7 @@ simulation, risk projection, safe native serving, FastAPI, React/TypeScript and 
 | Post-shield hard violations | **0** |
 | Native parity | **0.0 max absolute difference on 756 OOF rows** |
 | Native inference | **0.228 ms p95; ~6,448 predictions/s** |
-| Automated verification | **69 Python + 5 frontend tests** |
+| Automated verification | **87 Python + 5 frontend tests** |
 
 All numbers above are linked to checksum-addressed local reports and summarized in
 [`docs/CV_PROJECT_METRICS.md`](docs/CV_PROJECT_METRICS.md). They are OOF research and
@@ -113,9 +113,11 @@ Current V2 status:
 | V1 reproducibility boundary | **PASS** |
 | V2 namespace and typed source contract | **PASS** |
 | PIT/future-join adversarial tests | **PASS** |
+| Immutable snapshots, schemas and download gate | **PASS (synthetic fixtures)** |
+| Execution-aligned targets and date-local transforms | **PASS (synthetic fixtures)** |
 | Training authorization | **LOCKED** |
 | `time_final_v2` | **NOT CREATED / NOT ACCESSED** |
-| Data-provider credential | **BLOCKED — user-supplied key required** |
+| Data-provider configuration | **BLOCKED — `SHARADAR_API_KEY` + `SEC_USER_AGENT` required** |
 | Commercial deployment license | **BLOCKED** |
 | V2 model/portfolio performance | **NOT RUN** |
 
@@ -144,7 +146,9 @@ core/
   risk/           covariance, risk budget and hard Risk Shield
   serving/        checksum registry and native XGBoost/LightGBM runtime
   api/            fail-closed FastAPI control plane
-  v2/data/        V2 source contracts, PIT joins and provider audit
+  v2/data/        V2 contracts, adapters, snapshots, schemas and download gate
+  v2/features/    date-local cross-sectional transforms
+  v2/targets.py   execution-aligned residual/relative targets
 config/v2/        isolated V2 data/feature/target/model/gate contracts
 frontend/         React + TypeScript research dashboard
 tests/v2/         V2 contract and adversarial leakage tests
@@ -175,7 +179,9 @@ npm run build
 ```
 
 To inspect the source contract, copy `.env.example` to a local `.env`, but never commit an
-API key. Network download and training remain disabled in checked-in V2 configuration.
+API key. A sample download additionally requires exact approval in
+`config/v2/data_download_authorization.yaml`; network download and training remain disabled
+in checked-in V2 configuration.
 
 ## Tech stack
 
@@ -200,4 +206,3 @@ FAIL → publish what failed and stop the current information contract
 
 QuantAI will not claim a profitable system, market-beating AI or production-ready trading
 strategy unless sealed out-of-sample evidence genuinely supports it.
-

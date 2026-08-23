@@ -17,6 +17,11 @@
 | 13–14 | Native serving and frozen candidate | Parity/security/runtime pass |
 | 15 | One-time sealed evaluation | Separate exact authorization |
 
+Current implementation checkpoint: provider adapters, immutable manifest generation,
+schema/severe-quality validation, execution-aligned target formulas and date-local
+cross-sectional transforms are implemented and unit-tested. Phase 1 cannot exit until the
+credentialed sample audit verifies the real provider fields and license constraints.
+
 ## Research questions
 
 1. Do PIT fundamentals and filing-event signals add stable Rank IC over momentum/value/quality?
@@ -39,4 +44,3 @@
 Stop the current information contract if no signal family demonstrates stable causal IC, if
 unseen-asset performance fails, or if all portfolios fail after costs. Do not retune the gate,
 open final data or increase model complexity to manufacture a pass.
-

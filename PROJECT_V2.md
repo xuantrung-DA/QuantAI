@@ -19,7 +19,7 @@ V1 decision = stop_promotion_current_model_data_contract
 ## Current status
 
 ```text
-phase                       = V2_PHASE_1_SOURCE_AUDIT
+phase                       = V2_PHASE_1_INGESTION_READY_SOURCE_BLOCKED
 training_enabled            = false
 time_final_v2_created       = false
 time_final_v1_accessed      = false
@@ -29,8 +29,9 @@ rl_training_allowed         = false
 commercial_data_license     = BLOCKED
 ```
 
-The selected primary source requires a user-provided `SHARADAR_API_KEY`. Credentials,
-raw data, processed panels and sealed data must never be committed.
+The selected primary source requires a user-provided `SHARADAR_API_KEY`; SEC verification
+requires a policy-compliant `SEC_USER_AGENT` containing a contact email. Credentials, raw
+data, processed panels and sealed data must never be committed.
 
 ## Namespace
 
@@ -38,7 +39,14 @@ raw data, processed panels and sealed data must never be committed.
 - `core/v2/data/contracts.py`: typed source/data contract loader.
 - `core/v2/data/availability.py`: conservative release availability and PIT joins.
 - `core/v2/data/providers/sharadar.py`: authenticated immutable bulk downloader.
+- `core/v2/data/providers/sec.py`: bounded SEC submissions/company-facts adapter.
+- `core/v2/data/providers/cboe.py`: bounded Cboe VIX-history adapter.
+- `core/v2/data/snapshots.py`: redacted, checksum-addressed immutable snapshot manifests.
+- `core/v2/data/schemas.py`: provider-table schema and severe-quality gates.
+- `core/v2/data/download_gate.py`: exact provider/table/request two-factor download interlock.
 - `core/v2/data/source_audit.py`: no-network Phase-1 readiness report.
+- `core/v2/targets.py`: execution-aligned h20/h60 and relative-return targets.
+- `core/v2/features/cross_sectional.py`: date-local ranks and winsorized z-scores.
 - `tests/v2/`: V2-specific contract and adversarial tests.
 - `reports/data_audit/v2_source_readiness.json`: machine-readable current source status.
 
@@ -69,6 +77,7 @@ python -m pytest -q
 python -m compileall -q core
 ```
 
-Do not run a V2 download until `allow_network_download` is explicitly enabled under an
-approved Phase-1 sample contract. Do not create or inspect `time_final_v2` during Phase 1.
-
+Do not run a V2 download until both the source config and
+`config/v2/data_download_authorization.yaml` are explicitly enabled for an exact provider,
+table, request count and response-size limit under an approved Phase-1 sample contract.
+Do not create or inspect `time_final_v2` during Phase 1.

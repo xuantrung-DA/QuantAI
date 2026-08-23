@@ -53,7 +53,7 @@ final-holdout performance claims.
   rows**; a **1,000-prediction** load audit recorded **0 errors**, **0.228 ms p95**
   latency and approximately **6,448 predictions/s**. The artifact remains a
   non-active candidate because alpha gates failed.
-- Verification after introducing the isolated V2 data-contract namespace: **69 Python
+- Verification after extending the isolated V2 ingestion/target foundation: **87 Python
   tests + 5 frontend tests pass**; React production
   build contains 47 transformed modules and a **231.53 kB JS bundle
   (72.61 kB gzip)**. Added an exact **17-package** serving lock, non-root

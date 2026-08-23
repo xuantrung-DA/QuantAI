@@ -1,0 +1,9 @@
+schema_version: 1
+enabled: false
+stage: null
+approval_reference: null
+allowed_providers: []
+allowed_tables: []
+maximum_requests: 0
+maximum_bytes_per_response: 0
+allow_bulk_download: false

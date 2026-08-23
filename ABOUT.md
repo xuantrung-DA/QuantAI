@@ -2,10 +2,11 @@
 
 > **V2 update:** QuantAI V1 is frozen at `RESEARCH_READY` with model promotion
 > correctly blocked by unstable excess alpha. QuantAI V2 now has an independent
-> cross-sectional alpha data contract, fail-closed authorization, point-in-time
-> availability primitives and adversarial leakage tests. V2 training has not started;
-> its source credential, commercial data license and sealed final evaluation remain
-> blocked. Start with `README.md` and `PROJECT_V2.md` for the current direction.
+> cross-sectional alpha data contract, three bounded provider adapters, immutable
+> snapshots, fail-closed download authorization, point-in-time targets and adversarial
+> leakage tests. V2 training has not started; its credentialed real-data sample,
+> commercial data license and sealed final evaluation remain blocked. Start with
+> `README.md` and `PROJECT_V2.md` for the current direction.
 
 Current verified status (2026-08-23): **RESEARCH_READY**. The full tree stage
 completed 660/660 deterministic jobs and 216,216 OOF predictions without using
