@@ -7,6 +7,7 @@ Update this file whenever a module, contract, command, artifact, or phase status
 > QuantAI V1 is now frozen at its documented terminal decision. New alpha research lives
 > under the independent V2 contract. Read `PROJECT_V2.md` before any V2 change; do not
 > modify V1 artifacts or access `time_final` while working on V2.
+> `FUTURE.md` is the canonical unfinished-work backlog and production acceptance checklist.
 
 ## 1. Mission and non-goals
 

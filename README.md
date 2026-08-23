@@ -122,7 +122,8 @@ Current V2 status:
 | V2 model/portfolio performance | **NOT RUN** |
 
 See [`PROJECT_V2.md`](PROJECT_V2.md), [`V2_DATA_CONTRACT.md`](V2_DATA_CONTRACT.md) and
-[`V2_RESEARCH_PLAN.md`](V2_RESEARCH_PLAN.md).
+[`V2_RESEARCH_PLAN.md`](V2_RESEARCH_PLAN.md). The remaining execution backlog and exact
+production acceptance gates are maintained in [`FUTURE.md`](FUTURE.md).
 
 ## Research contracts
 
