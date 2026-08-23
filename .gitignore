@@ -5,6 +5,7 @@ __pycache__/
 .ruff_cache/
 .venv/
 venv/
+.tmp/
 frontend/node_modules/
 frontend/dist/
 frontend/*.tsbuildinfo

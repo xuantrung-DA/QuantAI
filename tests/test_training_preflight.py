@@ -46,20 +46,22 @@ def test_training_gate_requires_cli_config_and_approval() -> None:
             plan_sha256="a" * 64,
             requested_jobs=12,
         )
-    plan = prepare_training_plan(settings)
+    # Authorization behavior is a pure unit contract. Use a deterministic fake
+    # plan hash so ordinary CI never depends on ignored research data.
+    plan_sha256 = "c" * 64
     approved = replace(
         authorization,
         enabled=True,
         stage="tree_pilot",
         approval_reference="user-review-001",
-        approved_plan_sha256=plan.plan_sha256,
+        approved_plan_sha256=plan_sha256,
         maximum_jobs=12,
     )
     assert_training_authorized(
         approved,
         execute_requested=True,
         requested_stage="tree_pilot",
-        plan_sha256=plan.plan_sha256,
+        plan_sha256=plan_sha256,
         requested_jobs=12,
     )
     with pytest.raises(TrainingDisabledError, match="scope"):
@@ -67,7 +69,7 @@ def test_training_gate_requires_cli_config_and_approval() -> None:
             approved,
             execute_requested=True,
             requested_stage="tree_oof",
-            plan_sha256=plan.plan_sha256,
+            plan_sha256=plan_sha256,
             requested_jobs=12,
         )
     with pytest.raises(TrainingDisabledError, match="plan hash"):

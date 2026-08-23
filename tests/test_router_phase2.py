@@ -4,6 +4,7 @@ from dataclasses import replace
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from core.preprocess import load_market_panel
 from core.router.cold_features import ColdStartFeatureExtractor
@@ -74,6 +75,7 @@ def context_builder(market: pd.DataFrame | None = None) -> ColdStartContextBuild
     )
 
 
+@pytest.mark.real_data
 def test_real_metadata_covers_every_downloaded_market_symbol() -> None:
     raw = load_market_panel("data/raw/market")
     store = PointInTimeMetadataStore.from_yaml("config/universe.yaml")
